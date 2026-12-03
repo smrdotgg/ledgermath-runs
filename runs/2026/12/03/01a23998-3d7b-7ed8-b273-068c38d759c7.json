@@ -1,0 +1,47 @@
+{
+  "schema": "ledgermath.run/1",
+  "id": "01a23998-3d7b-7ed8-b273-068c38d759c7",
+  "boot": "3b1a6cff-a06c-475f-9c29-354900f5fb97",
+  "started_at": "2026-12-03T01:50:08.251337883Z",
+  "ended_at": "2026-12-03T01:50:31.859425491Z",
+  "benchmark": "disk_read_io_uring",
+  "params": {
+    "disk": "io2_16k",
+    "dir": "/mnt/lm/io2_16k",
+    "access": "random",
+    "request_bytes": 4096,
+    "queue_depth": 16,
+    "span_bytes": 1073741824
+  },
+  "samples": 10,
+  "source_commit": "3832aa95cea7d118b3c682c943722277d9b5bf8d",
+  "source": "sha256:5e4260dde14a17c1b7a0d65b76b1dcf5fcaea587fbe72313df69db3e074d05c5",
+  "binary": {
+    "blob": "sha256:6016d9c9b98f657f6a9398eba215e4562d927838e5133e5f3d1270e05336106f",
+    "build": "static",
+    "compiler": "cc (GCC) 11.5.0 20240719 (Red Hat 11.5.0-5)",
+    "command": "mkdir -p build/static\ncc -O3 -march=native -std=c11 -Wall -Wextra -D_GNU_SOURCE -static -I../harness/c -o build/static/disk_read_io_uring disk_read_io_uring.c ../harness/c/lm.c ../harness/c/lm_event.c ../harness/c/lm_disk.c ../harness/c/lm_hist.c ../harness/c/lm_deferred.c",
+    "resolved_flags": "sha256:5bca088f7256d311399c93b9f569b2340b770548beea3797ec4754adbcd12785"
+  },
+  "provider": {
+    "name": "aws",
+    "instance_type": "m6id.2xlarge",
+    "region": "us-east-2",
+    "availability_zone": "us-east-2c",
+    "availability_zone_id": "use2-az3",
+    "image_id": "ami-03499a87bbb39a09a",
+    "instance_id": "i-0efe5ce6d0df8a4fe"
+  },
+  "environment": {
+    "before": "sha256:bfd72c35b34a4fe671d793642622b98b3a728db5f32e07de241669019113351c",
+    "after": "sha256:2b8198256ee254c892544d6f181c5664f1f40d9301b2f0281370c8e8a0294353"
+  },
+  "runner": "sha256:f5adb576c55ec9a1861e34f9c98e0cc87cf419e5cac6854807e5bda355308ebb",
+  "exit": {
+    "code": 0
+  },
+  "stdout": "sha256:b16f48fbcfcc70f941c1f03ddf7205a97361c1464817cd4a45be202ac03760fb",
+  "stdout_bytes": 8306,
+  "stdout_lines": 61,
+  "stderr": "sha256:15ccf0783bc5e8df2ea0a145aaaa0822ef282b20d1756f8f189577b99ccdc527"
+}
