@@ -1,0 +1,47 @@
+{
+  "schema": "ledgermath.run/1",
+  "id": "01a2452c-245c-71fe-9598-9005ae6d2d4e",
+  "boot": "e91f7d64-f8fa-4e72-b3c5-89b1f0c1193c",
+  "started_at": "2026-12-05T07:47:30.524100319Z",
+  "ended_at": "2026-12-05T07:47:45.970575222Z",
+  "benchmark": "disk_read_io_uring",
+  "params": {
+    "disk": "root_volume",
+    "dir": "/var/tmp/ledgermath/disk",
+    "access": "random",
+    "request_bytes": 4096,
+    "queue_depth": 64,
+    "span_bytes": 1073741824
+  },
+  "samples": 10,
+  "source_commit": "d80670c7f6e2e8e956aab1c5cde7e551f6dbe96e",
+  "source": "sha256:f67cd4b0510c3f780ab1646575ead669abfea689052a5b6140694fdefc2969c6",
+  "binary": {
+    "blob": "sha256:93cba17ceae65dda56f1fa75dc9aea586d60f2ed655accec1aa494357f9867e4",
+    "build": "static",
+    "compiler": "cc (GCC) 11.5.0 20240719 (Red Hat 11.5.0-5)",
+    "command": "mkdir -p build/static\ncc -O3 -march=native -std=c11 -Wall -Wextra -D_GNU_SOURCE -static -I../harness/c -o build/static/disk_read_io_uring disk_read_io_uring.c ../harness/c/lm.c ../harness/c/lm_event.c ../harness/c/lm_disk.c ../harness/c/lm_hist.c ../harness/c/lm_deferred.c",
+    "resolved_flags": "sha256:390ec72d15b1354f671fcb7c256ebfa42b511b55904ae9572358e32f75ff0587"
+  },
+  "provider": {
+    "name": "aws",
+    "instance_type": "c8i.24xlarge",
+    "region": "us-east-2",
+    "availability_zone": "us-east-2c",
+    "availability_zone_id": "use2-az3",
+    "image_id": "ami-03499a87bbb39a09a",
+    "instance_id": "i-03c7aedf0ce90011e"
+  },
+  "environment": {
+    "before": "sha256:26512d5b76deed3ba688b78c239a50f4282f23c68008034f640779470b8596ce",
+    "after": "sha256:9b030cc6ecbd22a8710e1bd1a84d29f56023f9f230ef4b5a2f0ba4afaf97480c"
+  },
+  "runner": "sha256:f5adb576c55ec9a1861e34f9c98e0cc87cf419e5cac6854807e5bda355308ebb",
+  "exit": {
+    "code": 0
+  },
+  "stdout": "sha256:2bf08ab5befc9c1464a2263d642caa30afead99966f716f089339da4520c3729",
+  "stdout_bytes": 7645,
+  "stdout_lines": 55,
+  "stderr": "sha256:c04bad15e009f7542fc409bcad885ffdffc043bbcd3623c24a0498ab7c13f1a3"
+}
