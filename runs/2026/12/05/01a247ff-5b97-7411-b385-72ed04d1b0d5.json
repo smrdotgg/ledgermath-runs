@@ -1,0 +1,46 @@
+{
+  "schema": "ledgermath.run/1",
+  "id": "01a247ff-5b97-7411-b385-72ed04d1b0d5",
+  "boot": "4ef4d879-39bc-453a-a2ad-018de3eb4189",
+  "started_at": "2026-12-05T20:57:27.191758534Z",
+  "ended_at": "2026-12-05T20:57:46.918767377Z",
+  "benchmark": "mutex",
+  "params": {
+    "threads": 1,
+    "placement": "one_cpu",
+    "critical_section_lines": 1,
+    "lock": "pthread_mutex_default",
+    "idle_threads": 0
+  },
+  "samples": 10,
+  "source_commit": "aa886b49af4ae3c221d869495f1f5afe810ea890",
+  "source": "sha256:0bc93ef38a561e39235a21bc400b6f9fcd40e8186683e92c9fdf167381e7dff8",
+  "binary": {
+    "blob": "sha256:b46660303397b2e943fd3e3e4d329d77ec0a668b2f1df5b5e5b60739869a5f66",
+    "build": "static",
+    "compiler": "cc (GCC) 11.5.0 20240719 (Red Hat 11.5.0-5)",
+    "command": "mkdir -p build/static\ncc -O3 -march=native -std=c11 -Wall -Wextra -D_GNU_SOURCE -static -I../harness/c -o build/static/mutex mutex.c ../harness/c/lm.c ../harness/c/lm_event.c -pthread",
+    "resolved_flags": "sha256:2a8529617054780d87f1d35e0f4c3635659bb426b5fe72fe844896021d398316"
+  },
+  "provider": {
+    "name": "aws",
+    "instance_type": "i4g.2xlarge",
+    "region": "us-east-2",
+    "availability_zone": "us-east-2c",
+    "availability_zone_id": "use2-az3",
+    "image_id": "ami-0c733c932f5acc836",
+    "instance_id": "i-00affc717893aed75"
+  },
+  "environment": {
+    "before": "sha256:5d7d39e1e89f7305cc5d45341bff1fef13647874a4f5e8595abd628265eb3ddd",
+    "after": "sha256:88d7ea1f102d46c61a5a75e7dcdcdca7b763d0c77902a6d211777774476157eb"
+  },
+  "runner": "sha256:8dc856163eefc32de667feb796d970abc0839b7c6f5136b51d9a47ce838efc84",
+  "exit": {
+    "code": 0
+  },
+  "stdout": "sha256:ecc7e2b665ed4ab0337117e4ded0cc97a395d46b5693517ffb40dec7c11b8d5a",
+  "stdout_bytes": 4569,
+  "stdout_lines": 58,
+  "stderr": "sha256:63955045898c42dbf357224959248d7a6e0da3d50f2f0641c99a0d33fb513e1b"
+}
