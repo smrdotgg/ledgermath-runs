@@ -1,0 +1,48 @@
+{
+  "schema": "ledgermath.run/1",
+  "id": "01a24a17-6a8c-7212-9142-2e707ed43498",
+  "boot": "73542913-cfbb-4c7c-849e-e61af86cec11",
+  "started_at": "2026-12-06T06:42:58.316780367Z",
+  "ended_at": "2026-12-06T06:43:23.164515766Z",
+  "benchmark": "disk_write_io_uring",
+  "params": {
+    "disk": "io2_32k",
+    "dir": "/mnt/lm/io2_32k",
+    "access": "random",
+    "request_bytes": 4096,
+    "queue_depth": 128,
+    "sync": "dsync",
+    "file_bytes": 1073741824
+  },
+  "samples": 10,
+  "source_commit": "aa886b49af4ae3c221d869495f1f5afe810ea890",
+  "source": "sha256:0bc93ef38a561e39235a21bc400b6f9fcd40e8186683e92c9fdf167381e7dff8",
+  "binary": {
+    "blob": "sha256:102c0d6554b3b3be46508f1229c69ab90b6390a936915dde226a1e044666b53e",
+    "build": "static",
+    "compiler": "cc (GCC) 11.5.0 20240719 (Red Hat 11.5.0-5)",
+    "command": "mkdir -p build/static\ncc -O3 -march=native -std=c11 -Wall -Wextra -D_GNU_SOURCE -static -I../harness/c -o build/static/disk_write_io_uring disk_write_io_uring.c ../harness/c/lm.c ../harness/c/lm_event.c ../harness/c/lm_disk.c ../harness/c/lm_hist.c ../harness/c/lm_deferred.c",
+    "resolved_flags": "sha256:639ea92186fa6530d4d8c461cd5061c960c0f42a97107694851da38a98bb28a9"
+  },
+  "provider": {
+    "name": "aws",
+    "instance_type": "c8gn.24xlarge",
+    "region": "us-east-2",
+    "availability_zone": "us-east-2c",
+    "availability_zone_id": "use2-az3",
+    "image_id": "ami-0c733c932f5acc836",
+    "instance_id": "i-06759c41aec9f8881"
+  },
+  "environment": {
+    "before": "sha256:472bb31c7ba9de37906177480a139e6b6885e1dc8afe324de21717774c5ba268",
+    "after": "sha256:30594a7e1a5e9efc5e5f91021132c1bddaa63e78d84deab0a5b18ef79989f61c"
+  },
+  "runner": "sha256:8dc856163eefc32de667feb796d970abc0839b7c6f5136b51d9a47ce838efc84",
+  "exit": {
+    "code": 0
+  },
+  "stdout": "sha256:ebf3568befb7ed29a7fa467d95f9686fda118a31bf147a2be76ef6412aee9790",
+  "stdout_bytes": 7649,
+  "stdout_lines": 63,
+  "stderr": "sha256:0d8aee97dfa71a21b816b6975724262ac96ec36431fbe16e20392db2a467ee24"
+}
