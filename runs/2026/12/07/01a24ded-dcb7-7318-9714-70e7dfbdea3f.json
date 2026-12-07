@@ -1,0 +1,47 @@
+{
+  "schema": "ledgermath.run/1",
+  "id": "01a24ded-dcb7-7318-9714-70e7dfbdea3f",
+  "boot": "34f642d0-5f9f-4c64-af85-5f59db7ab953",
+  "started_at": "2026-12-07T00:36:03.895422587Z",
+  "ended_at": "2026-12-07T00:36:27.118410809Z",
+  "benchmark": "disk_read_io_uring",
+  "params": {
+    "disk": "io2_32k",
+    "dir": "/mnt/lm/io2_32k",
+    "access": "sequential",
+    "request_bytes": 262144,
+    "queue_depth": 64,
+    "span_bytes": 1073741824
+  },
+  "samples": 10,
+  "source_commit": "aa886b49af4ae3c221d869495f1f5afe810ea890",
+  "source": "sha256:0bc93ef38a561e39235a21bc400b6f9fcd40e8186683e92c9fdf167381e7dff8",
+  "binary": {
+    "blob": "sha256:a6c768a977d78e5020b38484e674ce35a919c146f3ce28b2ed687764a03c276d",
+    "build": "static",
+    "compiler": "cc (GCC) 11.5.0 20240719 (Red Hat 11.5.0-5)",
+    "command": "mkdir -p build/static\ncc -O3 -march=native -std=c11 -Wall -Wextra -D_GNU_SOURCE -static -I../harness/c -o build/static/disk_read_io_uring disk_read_io_uring.c ../harness/c/lm.c ../harness/c/lm_event.c ../harness/c/lm_disk.c ../harness/c/lm_hist.c ../harness/c/lm_deferred.c",
+    "resolved_flags": "sha256:639ea92186fa6530d4d8c461cd5061c960c0f42a97107694851da38a98bb28a9"
+  },
+  "provider": {
+    "name": "aws",
+    "instance_type": "c8gn.24xlarge",
+    "region": "us-east-2",
+    "availability_zone": "us-east-2c",
+    "availability_zone_id": "use2-az3",
+    "image_id": "ami-0c733c932f5acc836",
+    "instance_id": "i-05f79d815fcb23abf"
+  },
+  "environment": {
+    "before": "sha256:43efe3b4a4f3e7fd48d587ba2d171c7d2f3ce0d02afa4845d5a2e59beb5fb425",
+    "after": "sha256:16ee1ee04cc13d101f449bc3f8aa5647eb29e9fbdc7f6185bf405043353d7bb4"
+  },
+  "runner": "sha256:8dc856163eefc32de667feb796d970abc0839b7c6f5136b51d9a47ce838efc84",
+  "exit": {
+    "code": 0
+  },
+  "stdout": "sha256:dcc6d40f2d6cdd5a093f8a926467f2db43c9bb894e94472eb4e5bd293158a23d",
+  "stdout_bytes": 7480,
+  "stdout_lines": 61,
+  "stderr": "sha256:15ccf0783bc5e8df2ea0a145aaaa0822ef282b20d1756f8f189577b99ccdc527"
+}
