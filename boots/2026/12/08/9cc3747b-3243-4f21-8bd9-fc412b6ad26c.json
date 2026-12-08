@@ -1,0 +1,3471 @@
+{
+  "schema": "ledgermath.boot/1",
+  "boot": "9cc3747b-3243-4f21-8bd9-fc412b6ad26c",
+  "provider": {
+    "name": "aws",
+    "instance_type": "c8i.2xlarge",
+    "region": "us-east-2",
+    "availability_zone": "us-east-2b",
+    "availability_zone_id": "use2-az2",
+    "image_id": "ami-03499a87bbb39a09a",
+    "instance_id": "i-089bba5b9f351dca2"
+  },
+  "source_commit": "e00e433f16ce1a0fbd9c935d6c899b86732c13a1",
+  "source": "sha256:6cafed10cb2d96b8b4a60f1b3c77976f1d213dffad1c5b95c3c51cab92f6bf2a",
+  "runner": "sha256:70aa91f99a24f613efec3ab8544c0fb4c32768a59d6eb063e0d0dc53e0ed6514",
+  "started_at": "2026-12-08T04:41:27.724063450Z",
+  "runs": [
+    {
+      "id": "01a253f4-e612-7f22-8ebf-81f0a6c7d35d",
+      "benchmark": "disk_read_latency",
+      "build": "static",
+      "params": {
+        "disk": "root_volume",
+        "dir": "/var/tmp/ledgermath/disk",
+        "request_bytes": 8192,
+        "span_bytes": 1073741824
+      },
+      "exit": {
+        "code": 0
+      }
+    },
+    {
+      "id": "01a253f4-edc7-76c4-b759-6927e3718626",
+      "benchmark": "disk_write_latency",
+      "build": "static",
+      "params": {
+        "disk": "root_volume",
+        "dir": "/var/tmp/ledgermath/disk",
+        "request_bytes": 8192,
+        "sync": "fdatasync",
+        "file_bytes": 268435456
+      },
+      "exit": {
+        "code": 0
+      }
+    },
+    {
+      "id": "01a253f5-72f2-77fd-b3db-e9927250a89c",
+      "benchmark": "http_head",
+      "build": "static",
+      "params": {
+        "key": "http_get/v1/4096",
+        "connection": "new",
+        "budget_seconds": 120,
+        "gap_mean_ms": 100,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "exit": {
+        "code": 0
+      }
+    },
+    {
+      "id": "01a253f5-a6f1-7553-a79a-65c9a5c7a697",
+      "benchmark": "http_head",
+      "build": "static",
+      "params": {
+        "key": "http_get/v1/4096",
+        "connection": "reused",
+        "budget_seconds": 120,
+        "gap_mean_ms": 100,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "exit": {
+        "code": 0
+      }
+    },
+    {
+      "id": "01a253f5-d149-7b37-8b5b-b92790b61c50",
+      "benchmark": "http_head",
+      "build": "static",
+      "params": {
+        "key": "http_get/v1/4096",
+        "connection": "new",
+        "budget_seconds": 120,
+        "gap_mean_ms": 100,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "s3express"
+      },
+      "exit": {
+        "code": 0
+      }
+    },
+    {
+      "id": "01a253f5-f9d7-7f58-b39d-ae1ca31b9746",
+      "benchmark": "http_head",
+      "build": "static",
+      "params": {
+        "key": "http_get/v1/4096",
+        "connection": "reused",
+        "budget_seconds": 120,
+        "gap_mean_ms": 100,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "s3express"
+      },
+      "exit": {
+        "code": 0
+      }
+    },
+    {
+      "id": "01a253f6-246b-7245-9700-90a7166d3450",
+      "benchmark": "http_put",
+      "build": "static",
+      "params": {
+        "object_bytes": 4096,
+        "key_prefix": "scratch/http_put/v1",
+        "condition": "none",
+        "connection": "reused",
+        "budget_seconds": 120,
+        "gap_mean_ms": 100,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "exit": {
+        "code": 0
+      }
+    },
+    {
+      "id": "01a253f6-3f45-7186-a743-7b3e542b5b63",
+      "benchmark": "http_put",
+      "build": "static",
+      "params": {
+        "object_bytes": 4096,
+        "key_prefix": "scratch/http_put/v1",
+        "condition": "if_none_match",
+        "connection": "reused",
+        "budget_seconds": 120,
+        "gap_mean_ms": 100,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "exit": {
+        "code": 0
+      }
+    },
+    {
+      "id": "01a253f6-5ad9-72c2-8c97-7d8ce8c34a12",
+      "benchmark": "http_put",
+      "build": "static",
+      "params": {
+        "object_bytes": 4096,
+        "key_prefix": "scratch/http_put/v1",
+        "condition": "if_match",
+        "connection": "reused",
+        "budget_seconds": 120,
+        "gap_mean_ms": 100,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "exit": {
+        "code": 0
+      }
+    },
+    {
+      "id": "01a253f6-78df-701a-8958-7fdd7856e62c",
+      "benchmark": "http_put",
+      "build": "static",
+      "params": {
+        "object_bytes": 4096,
+        "key_prefix": "scratch/http_put/v1",
+        "condition": "none",
+        "connection": "reused",
+        "budget_seconds": 120,
+        "gap_mean_ms": 100,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "s3express"
+      },
+      "exit": {
+        "code": 0
+      }
+    },
+    {
+      "id": "01a253f6-9098-7179-9296-6cca028e3c8f",
+      "benchmark": "http_put",
+      "build": "static",
+      "params": {
+        "object_bytes": 4096,
+        "key_prefix": "scratch/http_put/v1",
+        "condition": "if_none_match",
+        "connection": "reused",
+        "budget_seconds": 120,
+        "gap_mean_ms": 100,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "s3express"
+      },
+      "exit": {
+        "code": 0
+      }
+    },
+    {
+      "id": "01a253f6-a83a-77c4-b235-81470a254b91",
+      "benchmark": "http_put",
+      "build": "static",
+      "params": {
+        "object_bytes": 16777216,
+        "key_prefix": "scratch/http_put/v1",
+        "condition": "none",
+        "connection": "reused",
+        "budget_seconds": 90,
+        "gap_mean_ms": 100,
+        "timeout_ms": 30000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "s3express"
+      },
+      "exit": {
+        "code": 0
+      }
+    },
+    {
+      "id": "01a253f6-c530-7039-8310-641a65c290a4",
+      "benchmark": "s3_throughput",
+      "build": "static",
+      "params": {
+        "object_bytes": 16777216,
+        "key": "http_get/v1/16777216",
+        "concurrency": 1,
+        "duration_ms": 1500,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "s3express"
+      },
+      "exit": {
+        "code": 0
+      }
+    },
+    {
+      "id": "01a253f6-e1d9-7395-8326-5c52b180b6b6",
+      "benchmark": "s3_throughput",
+      "build": "static",
+      "params": {
+        "object_bytes": 16777216,
+        "key": "http_get/v1/16777216",
+        "concurrency": 4,
+        "duration_ms": 1500,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "s3express"
+      },
+      "exit": {
+        "code": 0
+      }
+    },
+    {
+      "id": "01a253f6-fee4-7e08-898c-f2846086e5a0",
+      "benchmark": "s3_throughput",
+      "build": "static",
+      "params": {
+        "object_bytes": 16777216,
+        "key": "http_get/v1/16777216",
+        "concurrency": 16,
+        "duration_ms": 1500,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "s3express"
+      },
+      "exit": {
+        "code": 0
+      }
+    },
+    {
+      "id": "01a253f7-1c74-7269-8e56-434b4d5da49b",
+      "benchmark": "s3_throughput",
+      "build": "static",
+      "params": {
+        "object_bytes": 16777216,
+        "key": "http_get/v1/16777216",
+        "concurrency": 64,
+        "duration_ms": 1500,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "s3express"
+      },
+      "exit": {
+        "code": 0
+      }
+    },
+    {
+      "id": "01a253f7-3ed0-7931-8882-909efeac4fcc",
+      "benchmark": "http_get",
+      "build": "static",
+      "params": {
+        "object_bytes": 4096,
+        "key": "http_get/v1/4096",
+        "connection": "new",
+        "budget_seconds": 240,
+        "gap_mean_ms": 200,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "exit": {
+        "code": 0
+      }
+    },
+    {
+      "id": "01a253f7-e904-7e19-a712-e2baff8ceedf",
+      "benchmark": "http_get",
+      "build": "static",
+      "params": {
+        "object_bytes": 4096,
+        "key": "http_get/v1/4096",
+        "connection": "reused",
+        "budget_seconds": 240,
+        "gap_mean_ms": 200,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "exit": {
+        "code": 0
+      }
+    },
+    {
+      "id": "01a253f8-89d5-74a9-ab91-91a36ed1d088",
+      "benchmark": "http_get",
+      "build": "static",
+      "params": {
+        "object_bytes": 131072,
+        "key": "http_get/v1/131072",
+        "connection": "new",
+        "budget_seconds": 240,
+        "gap_mean_ms": 200,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "exit": {
+        "code": 0
+      }
+    },
+    {
+      "id": "01a253f9-388b-74f4-9579-559180f898d4",
+      "benchmark": "http_get",
+      "build": "static",
+      "params": {
+        "object_bytes": 131072,
+        "key": "http_get/v1/131072",
+        "connection": "reused",
+        "budget_seconds": 240,
+        "gap_mean_ms": 200,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "exit": {
+        "code": 0
+      }
+    },
+    {
+      "id": "01a253f9-d9ea-7fb4-9f59-9acf3455eae6",
+      "benchmark": "http_get",
+      "build": "static",
+      "params": {
+        "object_bytes": 4096,
+        "key": "http_get/v1/pool/4096",
+        "key_pool_size": 64,
+        "connection": "reused",
+        "budget_seconds": 120,
+        "gap_mean_ms": 200,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "exit": {
+        "code": 0
+      }
+    },
+    {
+      "id": "01a253fa-2b71-7d9e-b85d-a9c311ff4138",
+      "benchmark": "http_get",
+      "build": "static",
+      "params": {
+        "object_bytes": 4096,
+        "key": "http_get/v1/4096",
+        "connection": "reused",
+        "budget_seconds": 120,
+        "gap_mean_ms": 200,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "s3express"
+      },
+      "exit": {
+        "code": 0
+      }
+    },
+    {
+      "id": "01a253fa-73ed-7b0b-b8be-34352e16e7aa",
+      "benchmark": "http_get",
+      "build": "static",
+      "params": {
+        "object_bytes": 131072,
+        "key": "http_get/v1/131072",
+        "connection": "reused",
+        "budget_seconds": 120,
+        "gap_mean_ms": 200,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "s3express"
+      },
+      "exit": {
+        "code": 0
+      }
+    }
+  ],
+  "build_failures": [],
+  "not_run": [],
+  "left_out": [
+    {
+      "benchmark": "memory_read",
+      "build": "static",
+      "params": {
+        "size_bytes": 1073741824,
+        "threads": 1,
+        "path": "scalar"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "memory_read",
+      "build": "dynamic",
+      "params": {
+        "size_bytes": 1073741824,
+        "threads": 1,
+        "path": "scalar"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "memory_read",
+      "build": "static",
+      "params": {
+        "size_bytes": 1073741824,
+        "threads": 1,
+        "path": "avx2"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "memory_read",
+      "build": "dynamic",
+      "params": {
+        "size_bytes": 1073741824,
+        "threads": 1,
+        "path": "avx2"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "memory_read",
+      "build": "static",
+      "params": {
+        "size_bytes": 1073741824,
+        "threads": "all",
+        "path": "scalar"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "memory_read",
+      "build": "dynamic",
+      "params": {
+        "size_bytes": 1073741824,
+        "threads": "all",
+        "path": "scalar"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "memory_read",
+      "build": "static",
+      "params": {
+        "size_bytes": 1073741824,
+        "threads": "all",
+        "path": "avx2"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "memory_read",
+      "build": "dynamic",
+      "params": {
+        "size_bytes": 1073741824,
+        "threads": "all",
+        "path": "avx2"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "memory_read",
+      "build": "static",
+      "params": {
+        "size_bytes": 1073741824,
+        "threads": 1,
+        "path": "scalar"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "memory_read",
+      "build": "dynamic",
+      "params": {
+        "size_bytes": 1073741824,
+        "threads": 1,
+        "path": "scalar"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "memory_read",
+      "build": "static",
+      "params": {
+        "size_bytes": 1073741824,
+        "threads": 1,
+        "path": "neon"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "memory_read",
+      "build": "dynamic",
+      "params": {
+        "size_bytes": 1073741824,
+        "threads": 1,
+        "path": "neon"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "memory_read",
+      "build": "static",
+      "params": {
+        "size_bytes": 1073741824,
+        "threads": "all",
+        "path": "scalar"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "memory_read",
+      "build": "dynamic",
+      "params": {
+        "size_bytes": 1073741824,
+        "threads": "all",
+        "path": "scalar"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "memory_read",
+      "build": "static",
+      "params": {
+        "size_bytes": 1073741824,
+        "threads": "all",
+        "path": "neon"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "memory_read",
+      "build": "dynamic",
+      "params": {
+        "size_bytes": 1073741824,
+        "threads": "all",
+        "path": "neon"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "compressed_memory_read",
+      "build": "static",
+      "params": {
+        "blocks": 1000000,
+        "bits": 8
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "memory_read_random",
+      "build": "static",
+      "params": {
+        "size_bytes": 1073741824,
+        "threads": 1
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "memory_write",
+      "build": "static",
+      "params": {
+        "size_bytes": 1073741824,
+        "threads": 1,
+        "order": "sequential"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "memory_write",
+      "build": "static",
+      "params": {
+        "size_bytes": 1073741824,
+        "threads": 1,
+        "order": "random"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "memory_write",
+      "build": "static",
+      "params": {
+        "size_bytes": 1073741824,
+        "threads": "all",
+        "order": "sequential"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "syscall",
+      "build": "static",
+      "params": {
+        "call": "getpid"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "syscall",
+      "build": "static",
+      "params": {
+        "call": "gettimeofday"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "syscall",
+      "build": "static",
+      "params": {
+        "call": "getrusage"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "syscall",
+      "build": "static",
+      "params": {
+        "call": "stat",
+        "path": "/tmp"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "hash",
+      "build": "static",
+      "params": {
+        "algorithm": "crc32",
+        "size_bytes": 64
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "hash",
+      "build": "static",
+      "params": {
+        "algorithm": "siphash",
+        "size_bytes": 64
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "hash",
+      "build": "static",
+      "params": {
+        "algorithm": "sha256",
+        "size_bytes": 64
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "hash",
+      "build": "static",
+      "params": {
+        "algorithm": "crc32",
+        "size_bytes": 1048576
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "hash",
+      "build": "static",
+      "params": {
+        "algorithm": "siphash",
+        "size_bytes": 1048576
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "hash",
+      "build": "static",
+      "params": {
+        "algorithm": "sha256",
+        "size_bytes": 1048576
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "hash",
+      "build": "static",
+      "params": {
+        "algorithm": "crc32",
+        "size_bytes": 104857600
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "hash",
+      "build": "static",
+      "params": {
+        "algorithm": "sha256",
+        "size_bytes": 104857600
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "sort",
+      "build": "static",
+      "params": {
+        "size_bytes": 1048576
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "sort",
+      "build": "static",
+      "params": {
+        "size_bytes": 67108864
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "tcp_echo",
+      "build": "static",
+      "params": {
+        "size_bytes": 32768
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "mutex",
+      "build": "static",
+      "params": {
+        "threads": 1,
+        "placement": "one_cpu",
+        "critical_section_lines": 1,
+        "lock": "pthread_mutex_default",
+        "idle_threads": 0
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "mutex",
+      "build": "static",
+      "params": {
+        "threads": 1,
+        "placement": "one_cpu",
+        "critical_section_lines": 1,
+        "lock": "pthread_mutex_default",
+        "idle_threads": 1
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "mutex",
+      "build": "static",
+      "params": {
+        "threads": 2,
+        "placement": "distinct_cores",
+        "critical_section_lines": 1,
+        "lock": "pthread_mutex_default",
+        "idle_threads": 0
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "mutex",
+      "build": "static",
+      "params": {
+        "threads": 2,
+        "placement": "distinct_cores",
+        "critical_section_lines": 8,
+        "lock": "pthread_mutex_default",
+        "idle_threads": 0
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "mutex",
+      "build": "static",
+      "params": {
+        "threads": 2,
+        "placement": "smt_siblings",
+        "critical_section_lines": 1,
+        "lock": "pthread_mutex_default",
+        "idle_threads": 0
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "disk_read_random",
+      "build": "static",
+      "params": {
+        "disk": "root_volume",
+        "dir": "/var/tmp/ledgermath/disk",
+        "request_bytes": 8192,
+        "span_bytes": 1073741824
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "disk_read_random",
+      "build": "static",
+      "params": {
+        "disk": "instance_store",
+        "dir": "/mnt/lm/instance-store",
+        "request_bytes": 8192,
+        "span_bytes": 34359738368
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "disk_read_io_uring",
+      "build": "static",
+      "params": {
+        "disk": "root_volume",
+        "dir": "/var/tmp/ledgermath/disk",
+        "access": "sequential",
+        "request_bytes": 32768,
+        "queue_depth": 64,
+        "span_bytes": 1073741824
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "disk_read_io_uring",
+      "build": "static",
+      "params": {
+        "disk": "root_volume",
+        "dir": "/var/tmp/ledgermath/disk",
+        "access": "random",
+        "request_bytes": 4096,
+        "queue_depth": 64,
+        "span_bytes": 1073741824
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "disk_read_io_uring",
+      "build": "static",
+      "params": {
+        "disk": "root_volume",
+        "dir": "/var/tmp/ledgermath/disk",
+        "access": "sequential",
+        "request_bytes": 262144,
+        "queue_depth": 64,
+        "span_bytes": 1073741824
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "disk_read_io_uring",
+      "build": "static",
+      "params": {
+        "disk": "instance_store",
+        "dir": "/mnt/lm/instance-store",
+        "access": "sequential",
+        "request_bytes": 32768,
+        "queue_depth": 64,
+        "span_bytes": 34359738368
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "disk_read_io_uring",
+      "build": "static",
+      "params": {
+        "disk": "instance_store",
+        "dir": "/mnt/lm/instance-store",
+        "access": "random",
+        "request_bytes": 4096,
+        "queue_depth": 64,
+        "span_bytes": 34359738368
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "disk_read_io_uring",
+      "build": "static",
+      "params": {
+        "disk": "instance_store",
+        "dir": "/mnt/lm/instance-store",
+        "access": "sequential",
+        "request_bytes": 262144,
+        "queue_depth": 64,
+        "span_bytes": 34359738368
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "disk_read_sequential",
+      "build": "static",
+      "params": {
+        "disk": "root_volume",
+        "dir": "/var/tmp/ledgermath/disk",
+        "request_bytes": 8192,
+        "bytes_per_sample": 134217728,
+        "span_bytes": 1073741824
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "disk_read_sequential",
+      "build": "static",
+      "params": {
+        "disk": "instance_store",
+        "dir": "/mnt/lm/instance-store",
+        "request_bytes": 8192,
+        "bytes_per_sample": 2147483648,
+        "span_bytes": 34359738368
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "disk_write",
+      "build": "static",
+      "params": {
+        "disk": "root_volume",
+        "dir": "/var/tmp/ledgermath/disk",
+        "request_bytes": 8192,
+        "sync": "none",
+        "file_bytes": 268435456
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "disk_write",
+      "build": "static",
+      "params": {
+        "disk": "root_volume",
+        "dir": "/var/tmp/ledgermath/disk",
+        "request_bytes": 8192,
+        "sync": "fdatasync",
+        "file_bytes": 1073741824
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "disk_write",
+      "build": "static",
+      "params": {
+        "disk": "instance_store",
+        "dir": "/mnt/lm/instance-store",
+        "request_bytes": 8192,
+        "sync": "fdatasync",
+        "file_bytes": 1073741824
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "disk_read_latency",
+      "build": "static",
+      "params": {
+        "disk": "instance_store",
+        "dir": "/mnt/lm/instance-store",
+        "request_bytes": 8192,
+        "span_bytes": 34359738368
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "disk_read_latency",
+      "build": "static",
+      "params": {
+        "disk": "gp3_16k",
+        "dir": "/mnt/lm/gp3_16k",
+        "request_bytes": 8192,
+        "span_bytes": 1073741824
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "disk_read_latency",
+      "build": "static",
+      "params": {
+        "disk": "io2_16k",
+        "dir": "/mnt/lm/io2_16k",
+        "request_bytes": 8192,
+        "span_bytes": 1073741824
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "disk_read_latency",
+      "build": "static",
+      "params": {
+        "disk": "io2_32k",
+        "dir": "/mnt/lm/io2_32k",
+        "request_bytes": 8192,
+        "span_bytes": 1073741824
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "disk_write_latency",
+      "build": "static",
+      "params": {
+        "disk": "instance_store",
+        "dir": "/mnt/lm/instance-store",
+        "request_bytes": 8192,
+        "sync": "fdatasync",
+        "file_bytes": 268435456
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "disk_write_latency",
+      "build": "static",
+      "params": {
+        "disk": "gp3_16k",
+        "dir": "/mnt/lm/gp3_16k",
+        "request_bytes": 8192,
+        "sync": "fdatasync",
+        "file_bytes": 268435456
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "disk_write_latency",
+      "build": "static",
+      "params": {
+        "disk": "io2_16k",
+        "dir": "/mnt/lm/io2_16k",
+        "request_bytes": 8192,
+        "sync": "fdatasync",
+        "file_bytes": 268435456
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "disk_write_latency",
+      "build": "static",
+      "params": {
+        "disk": "io2_32k",
+        "dir": "/mnt/lm/io2_32k",
+        "request_bytes": 8192,
+        "sync": "fdatasync",
+        "file_bytes": 268435456
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "disk_read_io_uring",
+      "build": "static",
+      "params": {
+        "disk": "instance_store",
+        "dir": "/mnt/lm/instance-store",
+        "access": "random",
+        "request_bytes": 4096,
+        "queue_depth": 1,
+        "span_bytes": 34359738368
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "disk_read_io_uring",
+      "build": "static",
+      "params": {
+        "disk": "instance_store",
+        "dir": "/mnt/lm/instance-store",
+        "access": "random",
+        "request_bytes": 4096,
+        "queue_depth": 4,
+        "span_bytes": 34359738368
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "disk_read_io_uring",
+      "build": "static",
+      "params": {
+        "disk": "instance_store",
+        "dir": "/mnt/lm/instance-store",
+        "access": "random",
+        "request_bytes": 4096,
+        "queue_depth": 16,
+        "span_bytes": 34359738368
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "disk_read_io_uring",
+      "build": "static",
+      "params": {
+        "disk": "instance_store",
+        "dir": "/mnt/lm/instance-store",
+        "access": "random",
+        "request_bytes": 4096,
+        "queue_depth": 128,
+        "span_bytes": 34359738368
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "disk_read_io_uring",
+      "build": "static",
+      "params": {
+        "disk": "instance_store",
+        "dir": "/mnt/lm/instance-store",
+        "access": "random",
+        "request_bytes": 4096,
+        "queue_depth": 256,
+        "span_bytes": 34359738368
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "disk_read_io_uring",
+      "build": "static",
+      "params": {
+        "disk": "gp3_16k",
+        "dir": "/mnt/lm/gp3_16k",
+        "access": "random",
+        "request_bytes": 4096,
+        "queue_depth": 1,
+        "span_bytes": 1073741824
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "disk_read_io_uring",
+      "build": "static",
+      "params": {
+        "disk": "gp3_16k",
+        "dir": "/mnt/lm/gp3_16k",
+        "access": "random",
+        "request_bytes": 4096,
+        "queue_depth": 4,
+        "span_bytes": 1073741824
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "disk_read_io_uring",
+      "build": "static",
+      "params": {
+        "disk": "gp3_16k",
+        "dir": "/mnt/lm/gp3_16k",
+        "access": "random",
+        "request_bytes": 4096,
+        "queue_depth": 16,
+        "span_bytes": 1073741824
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "disk_read_io_uring",
+      "build": "static",
+      "params": {
+        "disk": "gp3_16k",
+        "dir": "/mnt/lm/gp3_16k",
+        "access": "random",
+        "request_bytes": 4096,
+        "queue_depth": 64,
+        "span_bytes": 1073741824
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "disk_read_io_uring",
+      "build": "static",
+      "params": {
+        "disk": "gp3_16k",
+        "dir": "/mnt/lm/gp3_16k",
+        "access": "random",
+        "request_bytes": 4096,
+        "queue_depth": 128,
+        "span_bytes": 1073741824
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "disk_read_io_uring",
+      "build": "static",
+      "params": {
+        "disk": "gp3_16k",
+        "dir": "/mnt/lm/gp3_16k",
+        "access": "random",
+        "request_bytes": 4096,
+        "queue_depth": 256,
+        "span_bytes": 1073741824
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "disk_read_io_uring",
+      "build": "static",
+      "params": {
+        "disk": "io2_16k",
+        "dir": "/mnt/lm/io2_16k",
+        "access": "random",
+        "request_bytes": 4096,
+        "queue_depth": 1,
+        "span_bytes": 1073741824
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "disk_read_io_uring",
+      "build": "static",
+      "params": {
+        "disk": "io2_16k",
+        "dir": "/mnt/lm/io2_16k",
+        "access": "random",
+        "request_bytes": 4096,
+        "queue_depth": 4,
+        "span_bytes": 1073741824
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "disk_read_io_uring",
+      "build": "static",
+      "params": {
+        "disk": "io2_16k",
+        "dir": "/mnt/lm/io2_16k",
+        "access": "random",
+        "request_bytes": 4096,
+        "queue_depth": 16,
+        "span_bytes": 1073741824
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "disk_read_io_uring",
+      "build": "static",
+      "params": {
+        "disk": "io2_16k",
+        "dir": "/mnt/lm/io2_16k",
+        "access": "random",
+        "request_bytes": 4096,
+        "queue_depth": 64,
+        "span_bytes": 1073741824
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "disk_read_io_uring",
+      "build": "static",
+      "params": {
+        "disk": "io2_16k",
+        "dir": "/mnt/lm/io2_16k",
+        "access": "random",
+        "request_bytes": 4096,
+        "queue_depth": 128,
+        "span_bytes": 1073741824
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "disk_read_io_uring",
+      "build": "static",
+      "params": {
+        "disk": "io2_16k",
+        "dir": "/mnt/lm/io2_16k",
+        "access": "random",
+        "request_bytes": 4096,
+        "queue_depth": 256,
+        "span_bytes": 1073741824
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "disk_read_io_uring",
+      "build": "static",
+      "params": {
+        "disk": "io2_32k",
+        "dir": "/mnt/lm/io2_32k",
+        "access": "random",
+        "request_bytes": 4096,
+        "queue_depth": 1,
+        "span_bytes": 1073741824
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "disk_read_io_uring",
+      "build": "static",
+      "params": {
+        "disk": "io2_32k",
+        "dir": "/mnt/lm/io2_32k",
+        "access": "random",
+        "request_bytes": 4096,
+        "queue_depth": 4,
+        "span_bytes": 1073741824
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "disk_read_io_uring",
+      "build": "static",
+      "params": {
+        "disk": "io2_32k",
+        "dir": "/mnt/lm/io2_32k",
+        "access": "random",
+        "request_bytes": 4096,
+        "queue_depth": 16,
+        "span_bytes": 1073741824
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "disk_read_io_uring",
+      "build": "static",
+      "params": {
+        "disk": "io2_32k",
+        "dir": "/mnt/lm/io2_32k",
+        "access": "random",
+        "request_bytes": 4096,
+        "queue_depth": 64,
+        "span_bytes": 1073741824
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "disk_read_io_uring",
+      "build": "static",
+      "params": {
+        "disk": "io2_32k",
+        "dir": "/mnt/lm/io2_32k",
+        "access": "random",
+        "request_bytes": 4096,
+        "queue_depth": 128,
+        "span_bytes": 1073741824
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "disk_read_io_uring",
+      "build": "static",
+      "params": {
+        "disk": "io2_32k",
+        "dir": "/mnt/lm/io2_32k",
+        "access": "random",
+        "request_bytes": 4096,
+        "queue_depth": 256,
+        "span_bytes": 1073741824
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "disk_read_io_uring",
+      "build": "static",
+      "params": {
+        "disk": "gp3_16k",
+        "dir": "/mnt/lm/gp3_16k",
+        "access": "sequential",
+        "request_bytes": 262144,
+        "queue_depth": 64,
+        "span_bytes": 1073741824
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "disk_read_io_uring",
+      "build": "static",
+      "params": {
+        "disk": "io2_16k",
+        "dir": "/mnt/lm/io2_16k",
+        "access": "sequential",
+        "request_bytes": 262144,
+        "queue_depth": 64,
+        "span_bytes": 1073741824
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "disk_read_io_uring",
+      "build": "static",
+      "params": {
+        "disk": "io2_32k",
+        "dir": "/mnt/lm/io2_32k",
+        "access": "sequential",
+        "request_bytes": 262144,
+        "queue_depth": 64,
+        "span_bytes": 1073741824
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "disk_write_io_uring",
+      "build": "static",
+      "params": {
+        "disk": "root_volume",
+        "dir": "/var/tmp/ledgermath/disk",
+        "access": "random",
+        "request_bytes": 4096,
+        "queue_depth": 1,
+        "sync": "dsync",
+        "file_bytes": 268435456
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "disk_write_io_uring",
+      "build": "static",
+      "params": {
+        "disk": "root_volume",
+        "dir": "/var/tmp/ledgermath/disk",
+        "access": "random",
+        "request_bytes": 4096,
+        "queue_depth": 64,
+        "sync": "dsync",
+        "file_bytes": 268435456
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "disk_write_io_uring",
+      "build": "static",
+      "params": {
+        "disk": "instance_store",
+        "dir": "/mnt/lm/instance-store",
+        "access": "random",
+        "request_bytes": 4096,
+        "queue_depth": 1,
+        "sync": "dsync",
+        "file_bytes": 1073741824
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "disk_write_io_uring",
+      "build": "static",
+      "params": {
+        "disk": "instance_store",
+        "dir": "/mnt/lm/instance-store",
+        "access": "random",
+        "request_bytes": 4096,
+        "queue_depth": 4,
+        "sync": "dsync",
+        "file_bytes": 1073741824
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "disk_write_io_uring",
+      "build": "static",
+      "params": {
+        "disk": "instance_store",
+        "dir": "/mnt/lm/instance-store",
+        "access": "random",
+        "request_bytes": 4096,
+        "queue_depth": 16,
+        "sync": "dsync",
+        "file_bytes": 1073741824
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "disk_write_io_uring",
+      "build": "static",
+      "params": {
+        "disk": "instance_store",
+        "dir": "/mnt/lm/instance-store",
+        "access": "random",
+        "request_bytes": 4096,
+        "queue_depth": 64,
+        "sync": "dsync",
+        "file_bytes": 1073741824
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "disk_write_io_uring",
+      "build": "static",
+      "params": {
+        "disk": "instance_store",
+        "dir": "/mnt/lm/instance-store",
+        "access": "random",
+        "request_bytes": 4096,
+        "queue_depth": 128,
+        "sync": "dsync",
+        "file_bytes": 1073741824
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "disk_write_io_uring",
+      "build": "static",
+      "params": {
+        "disk": "instance_store",
+        "dir": "/mnt/lm/instance-store",
+        "access": "random",
+        "request_bytes": 4096,
+        "queue_depth": 256,
+        "sync": "dsync",
+        "file_bytes": 1073741824
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "disk_write_io_uring",
+      "build": "static",
+      "params": {
+        "disk": "gp3_16k",
+        "dir": "/mnt/lm/gp3_16k",
+        "access": "random",
+        "request_bytes": 4096,
+        "queue_depth": 1,
+        "sync": "dsync",
+        "file_bytes": 1073741824
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "disk_write_io_uring",
+      "build": "static",
+      "params": {
+        "disk": "gp3_16k",
+        "dir": "/mnt/lm/gp3_16k",
+        "access": "random",
+        "request_bytes": 4096,
+        "queue_depth": 4,
+        "sync": "dsync",
+        "file_bytes": 1073741824
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "disk_write_io_uring",
+      "build": "static",
+      "params": {
+        "disk": "gp3_16k",
+        "dir": "/mnt/lm/gp3_16k",
+        "access": "random",
+        "request_bytes": 4096,
+        "queue_depth": 16,
+        "sync": "dsync",
+        "file_bytes": 1073741824
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "disk_write_io_uring",
+      "build": "static",
+      "params": {
+        "disk": "gp3_16k",
+        "dir": "/mnt/lm/gp3_16k",
+        "access": "random",
+        "request_bytes": 4096,
+        "queue_depth": 64,
+        "sync": "dsync",
+        "file_bytes": 1073741824
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "disk_write_io_uring",
+      "build": "static",
+      "params": {
+        "disk": "gp3_16k",
+        "dir": "/mnt/lm/gp3_16k",
+        "access": "random",
+        "request_bytes": 4096,
+        "queue_depth": 128,
+        "sync": "dsync",
+        "file_bytes": 1073741824
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "disk_write_io_uring",
+      "build": "static",
+      "params": {
+        "disk": "gp3_16k",
+        "dir": "/mnt/lm/gp3_16k",
+        "access": "random",
+        "request_bytes": 4096,
+        "queue_depth": 256,
+        "sync": "dsync",
+        "file_bytes": 1073741824
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "disk_write_io_uring",
+      "build": "static",
+      "params": {
+        "disk": "io2_16k",
+        "dir": "/mnt/lm/io2_16k",
+        "access": "random",
+        "request_bytes": 4096,
+        "queue_depth": 1,
+        "sync": "dsync",
+        "file_bytes": 1073741824
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "disk_write_io_uring",
+      "build": "static",
+      "params": {
+        "disk": "io2_16k",
+        "dir": "/mnt/lm/io2_16k",
+        "access": "random",
+        "request_bytes": 4096,
+        "queue_depth": 4,
+        "sync": "dsync",
+        "file_bytes": 1073741824
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "disk_write_io_uring",
+      "build": "static",
+      "params": {
+        "disk": "io2_16k",
+        "dir": "/mnt/lm/io2_16k",
+        "access": "random",
+        "request_bytes": 4096,
+        "queue_depth": 16,
+        "sync": "dsync",
+        "file_bytes": 1073741824
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "disk_write_io_uring",
+      "build": "static",
+      "params": {
+        "disk": "io2_16k",
+        "dir": "/mnt/lm/io2_16k",
+        "access": "random",
+        "request_bytes": 4096,
+        "queue_depth": 64,
+        "sync": "dsync",
+        "file_bytes": 1073741824
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "disk_write_io_uring",
+      "build": "static",
+      "params": {
+        "disk": "io2_16k",
+        "dir": "/mnt/lm/io2_16k",
+        "access": "random",
+        "request_bytes": 4096,
+        "queue_depth": 128,
+        "sync": "dsync",
+        "file_bytes": 1073741824
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "disk_write_io_uring",
+      "build": "static",
+      "params": {
+        "disk": "io2_16k",
+        "dir": "/mnt/lm/io2_16k",
+        "access": "random",
+        "request_bytes": 4096,
+        "queue_depth": 256,
+        "sync": "dsync",
+        "file_bytes": 1073741824
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "disk_write_io_uring",
+      "build": "static",
+      "params": {
+        "disk": "io2_32k",
+        "dir": "/mnt/lm/io2_32k",
+        "access": "random",
+        "request_bytes": 4096,
+        "queue_depth": 1,
+        "sync": "dsync",
+        "file_bytes": 1073741824
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "disk_write_io_uring",
+      "build": "static",
+      "params": {
+        "disk": "io2_32k",
+        "dir": "/mnt/lm/io2_32k",
+        "access": "random",
+        "request_bytes": 4096,
+        "queue_depth": 4,
+        "sync": "dsync",
+        "file_bytes": 1073741824
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "disk_write_io_uring",
+      "build": "static",
+      "params": {
+        "disk": "io2_32k",
+        "dir": "/mnt/lm/io2_32k",
+        "access": "random",
+        "request_bytes": 4096,
+        "queue_depth": 16,
+        "sync": "dsync",
+        "file_bytes": 1073741824
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "disk_write_io_uring",
+      "build": "static",
+      "params": {
+        "disk": "io2_32k",
+        "dir": "/mnt/lm/io2_32k",
+        "access": "random",
+        "request_bytes": 4096,
+        "queue_depth": 64,
+        "sync": "dsync",
+        "file_bytes": 1073741824
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "disk_write_io_uring",
+      "build": "static",
+      "params": {
+        "disk": "io2_32k",
+        "dir": "/mnt/lm/io2_32k",
+        "access": "random",
+        "request_bytes": 4096,
+        "queue_depth": 128,
+        "sync": "dsync",
+        "file_bytes": 1073741824
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "disk_write_io_uring",
+      "build": "static",
+      "params": {
+        "disk": "io2_32k",
+        "dir": "/mnt/lm/io2_32k",
+        "access": "random",
+        "request_bytes": 4096,
+        "queue_depth": 256,
+        "sync": "dsync",
+        "file_bytes": 1073741824
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "http_put",
+      "build": "static",
+      "params": {
+        "object_bytes": 16777216,
+        "key_prefix": "scratch/http_put/v1",
+        "condition": "none",
+        "connection": "reused",
+        "budget_seconds": 90,
+        "gap_mean_ms": 100,
+        "timeout_ms": 30000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "s3_throughput",
+      "build": "static",
+      "params": {
+        "object_bytes": 16777216,
+        "key": "http_get/v1/16777216",
+        "concurrency": 1,
+        "duration_ms": 3000,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "s3_throughput",
+      "build": "static",
+      "params": {
+        "object_bytes": 16777216,
+        "key": "http_get/v1/16777216",
+        "concurrency": 4,
+        "duration_ms": 3000,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "s3_throughput",
+      "build": "static",
+      "params": {
+        "object_bytes": 16777216,
+        "key": "http_get/v1/16777216",
+        "concurrency": 16,
+        "duration_ms": 3000,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "s3_throughput",
+      "build": "static",
+      "params": {
+        "object_bytes": 16777216,
+        "key": "http_get/v1/16777216",
+        "concurrency": 64,
+        "duration_ms": 3000,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "s3_throughput",
+      "build": "static",
+      "params": {
+        "object_bytes": 16777216,
+        "key": "http_get/v1/16777216",
+        "concurrency": 128,
+        "duration_ms": 3000,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "s3_throughput",
+      "build": "static",
+      "params": {
+        "object_bytes": 16777216,
+        "key": "http_get/v1/16777216",
+        "concurrency": 256,
+        "duration_ms": 3000,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "s3_throughput",
+      "build": "static",
+      "params": {
+        "object_bytes": 16777216,
+        "key": "http_get/v1/16777216",
+        "concurrency": 128,
+        "duration_ms": 1500,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "s3express"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "s3_throughput",
+      "build": "static",
+      "params": {
+        "object_bytes": 16777216,
+        "key": "http_get/v1/16777216",
+        "concurrency": 256,
+        "duration_ms": 1500,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "s3express"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "s3_throughput",
+      "build": "static",
+      "params": {
+        "object_bytes": 16777216,
+        "key": "http_get/v1/16777216",
+        "concurrency": 1,
+        "duration_ms": 2000,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "s3_throughput",
+      "build": "static",
+      "params": {
+        "object_bytes": 16777216,
+        "key": "http_get/v1/16777216",
+        "concurrency": 4,
+        "duration_ms": 2000,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "s3_throughput",
+      "build": "static",
+      "params": {
+        "object_bytes": 16777216,
+        "key": "http_get/v1/16777216",
+        "concurrency": 16,
+        "duration_ms": 2000,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "s3_throughput",
+      "build": "static",
+      "params": {
+        "object_bytes": 16777216,
+        "key": "http_get/v1/16777216",
+        "concurrency": 64,
+        "duration_ms": 2000,
+        "timeout_ms": 30000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "s3_throughput",
+      "build": "static",
+      "params": {
+        "object_bytes": 16777216,
+        "key": "http_get/v1/16777216",
+        "concurrency": 1,
+        "duration_ms": 2000,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "s3_throughput",
+      "build": "static",
+      "params": {
+        "object_bytes": 16777216,
+        "key": "http_get/v1/16777216",
+        "concurrency": 4,
+        "duration_ms": 2000,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "s3_throughput",
+      "build": "static",
+      "params": {
+        "object_bytes": 16777216,
+        "key": "http_get/v1/16777216",
+        "concurrency": 16,
+        "duration_ms": 2000,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "s3_throughput",
+      "build": "static",
+      "params": {
+        "object_bytes": 16777216,
+        "key": "http_get/v1/16777216",
+        "concurrency": 64,
+        "duration_ms": 2000,
+        "timeout_ms": 30000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "s3_throughput",
+      "build": "static",
+      "params": {
+        "object_bytes": 16777216,
+        "key": "http_get/v1/16777216",
+        "concurrency": 1,
+        "duration_ms": 2000,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "s3_throughput",
+      "build": "static",
+      "params": {
+        "object_bytes": 16777216,
+        "key": "http_get/v1/16777216",
+        "concurrency": 4,
+        "duration_ms": 2000,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "s3_throughput",
+      "build": "static",
+      "params": {
+        "object_bytes": 16777216,
+        "key": "http_get/v1/16777216",
+        "concurrency": 16,
+        "duration_ms": 2000,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "s3_throughput",
+      "build": "static",
+      "params": {
+        "object_bytes": 16777216,
+        "key": "http_get/v1/16777216",
+        "concurrency": 64,
+        "duration_ms": 2000,
+        "timeout_ms": 30000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "s3_throughput",
+      "build": "static",
+      "params": {
+        "object_bytes": 16777216,
+        "key": "http_get/v1/16777216",
+        "concurrency": 1,
+        "duration_ms": 2000,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "s3_throughput",
+      "build": "static",
+      "params": {
+        "object_bytes": 16777216,
+        "key": "http_get/v1/16777216",
+        "concurrency": 4,
+        "duration_ms": 2000,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "s3_throughput",
+      "build": "static",
+      "params": {
+        "object_bytes": 16777216,
+        "key": "http_get/v1/16777216",
+        "concurrency": 16,
+        "duration_ms": 2000,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "s3_throughput",
+      "build": "static",
+      "params": {
+        "object_bytes": 16777216,
+        "key": "http_get/v1/16777216",
+        "concurrency": 64,
+        "duration_ms": 2000,
+        "timeout_ms": 30000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "s3_throughput",
+      "build": "static",
+      "params": {
+        "object_bytes": 16777216,
+        "key": "http_get/v1/16777216",
+        "concurrency": 1,
+        "duration_ms": 2000,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "s3_throughput",
+      "build": "static",
+      "params": {
+        "object_bytes": 16777216,
+        "key": "http_get/v1/16777216",
+        "concurrency": 4,
+        "duration_ms": 2000,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "s3_throughput",
+      "build": "static",
+      "params": {
+        "object_bytes": 16777216,
+        "key": "http_get/v1/16777216",
+        "concurrency": 16,
+        "duration_ms": 2000,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "s3_throughput",
+      "build": "static",
+      "params": {
+        "object_bytes": 16777216,
+        "key": "http_get/v1/16777216",
+        "concurrency": 64,
+        "duration_ms": 2000,
+        "timeout_ms": 30000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "s3_throughput",
+      "build": "static",
+      "params": {
+        "object_bytes": 16777216,
+        "key": "http_get/v1/16777216",
+        "concurrency": 1,
+        "duration_ms": 2000,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "s3_throughput",
+      "build": "static",
+      "params": {
+        "object_bytes": 16777216,
+        "key": "http_get/v1/16777216",
+        "concurrency": 4,
+        "duration_ms": 2000,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "s3_throughput",
+      "build": "static",
+      "params": {
+        "object_bytes": 16777216,
+        "key": "http_get/v1/16777216",
+        "concurrency": 16,
+        "duration_ms": 2000,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "s3_throughput",
+      "build": "static",
+      "params": {
+        "object_bytes": 16777216,
+        "key": "http_get/v1/16777216",
+        "concurrency": 64,
+        "duration_ms": 2000,
+        "timeout_ms": 30000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "s3_throughput",
+      "build": "static",
+      "params": {
+        "object_bytes": 16777216,
+        "key": "http_get/v1/16777216",
+        "concurrency": 1,
+        "duration_ms": 2000,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "s3_throughput",
+      "build": "static",
+      "params": {
+        "object_bytes": 16777216,
+        "key": "http_get/v1/16777216",
+        "concurrency": 4,
+        "duration_ms": 2000,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "s3_throughput",
+      "build": "static",
+      "params": {
+        "object_bytes": 16777216,
+        "key": "http_get/v1/16777216",
+        "concurrency": 16,
+        "duration_ms": 2000,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "s3_throughput",
+      "build": "static",
+      "params": {
+        "object_bytes": 16777216,
+        "key": "http_get/v1/16777216",
+        "concurrency": 64,
+        "duration_ms": 2000,
+        "timeout_ms": 30000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "net_rtt",
+      "build": "static",
+      "params": {
+        "scope": "same_az",
+        "protocol": "tcp_echo",
+        "size_bytes": 64,
+        "timeout_ms": 5000,
+        "gap_ms": 5
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "net_rtt",
+      "build": "static",
+      "params": {
+        "scope": "cross_az",
+        "protocol": "tcp_echo",
+        "size_bytes": 64,
+        "timeout_ms": 5000,
+        "gap_ms": 5
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "net_throughput",
+      "build": "static",
+      "params": {
+        "scope": "same_az",
+        "streams": 1,
+        "bytes_per_sample": 268435456,
+        "max_total_bytes": 4294967296,
+        "chunk_bytes": 131072,
+        "timeout_ms": 10000
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "net_throughput",
+      "build": "static",
+      "params": {
+        "scope": "same_az",
+        "streams": 4,
+        "bytes_per_sample": 268435456,
+        "max_total_bytes": 4294967296,
+        "chunk_bytes": 131072,
+        "timeout_ms": 10000
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "net_throughput",
+      "build": "static",
+      "params": {
+        "scope": "same_az",
+        "streams": 16,
+        "bytes_per_sample": 2147483648,
+        "max_total_bytes": 17179869184,
+        "chunk_bytes": 131072,
+        "timeout_ms": 10000
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "net_throughput",
+      "build": "static",
+      "params": {
+        "scope": "same_az",
+        "streams": 32,
+        "bytes_per_sample": 2147483648,
+        "max_total_bytes": 17179869184,
+        "chunk_bytes": 131072,
+        "timeout_ms": 10000
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "net_throughput",
+      "build": "static",
+      "params": {
+        "scope": "cross_az",
+        "streams": 4,
+        "bytes_per_sample": 134217728,
+        "max_total_bytes": 1073741824,
+        "chunk_bytes": 131072,
+        "timeout_ms": 10000
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "net_throughput",
+      "build": "static",
+      "params": {
+        "scope": "cross_az",
+        "streams": 16,
+        "bytes_per_sample": 134217728,
+        "max_total_bytes": 1073741824,
+        "chunk_bytes": 131072,
+        "timeout_ms": 10000
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "net_region_mesh",
+      "build": "static",
+      "params": {
+        "target_region": "us-east-1",
+        "gap_mean_ms": 50,
+        "budget_seconds": 120,
+        "timeout_ms": 5000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "net_region_mesh",
+      "build": "static",
+      "params": {
+        "target_region": "us-east-2",
+        "gap_mean_ms": 50,
+        "budget_seconds": 120,
+        "timeout_ms": 5000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "net_region_mesh",
+      "build": "static",
+      "params": {
+        "target_region": "us-west-2",
+        "gap_mean_ms": 50,
+        "budget_seconds": 120,
+        "timeout_ms": 5000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "net_region_mesh",
+      "build": "static",
+      "params": {
+        "target_region": "eu-west-1",
+        "gap_mean_ms": 50,
+        "budget_seconds": 120,
+        "timeout_ms": 5000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "net_region_mesh",
+      "build": "static",
+      "params": {
+        "target_region": "eu-central-1",
+        "gap_mean_ms": 50,
+        "budget_seconds": 120,
+        "timeout_ms": 5000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "net_region_mesh",
+      "build": "static",
+      "params": {
+        "target_region": "ap-northeast-1",
+        "gap_mean_ms": 50,
+        "budget_seconds": 120,
+        "timeout_ms": 5000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "net_region_mesh",
+      "build": "static",
+      "params": {
+        "target_region": "ap-southeast-1",
+        "gap_mean_ms": 50,
+        "budget_seconds": 120,
+        "timeout_ms": 5000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "ec2_launch_probe",
+      "build": "static",
+      "params": {
+        "mode": "spot_price",
+        "target_instance_type": "c8g.2xlarge",
+        "target_zone": "us-east-2c",
+        "interval_ms": 2000,
+        "launch_timeout_seconds": 300,
+        "budget_seconds": 120,
+        "timeout_ms": 5000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "ec2_launch_probe",
+      "build": "static",
+      "params": {
+        "mode": "spot_price",
+        "target_instance_type": "i4i.2xlarge",
+        "target_zone": "us-east-2c",
+        "interval_ms": 2000,
+        "launch_timeout_seconds": 300,
+        "budget_seconds": 120,
+        "timeout_ms": 5000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "ec2_launch_probe",
+      "build": "static",
+      "params": {
+        "mode": "spot_price",
+        "target_instance_type": "c8i.2xlarge",
+        "target_zone": "us-east-2c",
+        "interval_ms": 2000,
+        "launch_timeout_seconds": 300,
+        "budget_seconds": 120,
+        "timeout_ms": 5000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "ec2_launch_probe",
+      "build": "static",
+      "params": {
+        "mode": "spot_price",
+        "target_instance_type": "m5.large",
+        "target_zone": "us-east-2c",
+        "interval_ms": 2000,
+        "launch_timeout_seconds": 300,
+        "budget_seconds": 120,
+        "timeout_ms": 5000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "ec2_launch_probe",
+      "build": "static",
+      "params": {
+        "mode": "spot_price",
+        "target_instance_type": "c6i.8xlarge",
+        "target_zone": "us-east-2c",
+        "interval_ms": 2000,
+        "launch_timeout_seconds": 300,
+        "budget_seconds": 120,
+        "timeout_ms": 5000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "ec2_launch_probe",
+      "build": "static",
+      "params": {
+        "mode": "spot_price",
+        "target_instance_type": "c8a.2xlarge",
+        "target_zone": "us-east-2c",
+        "interval_ms": 2000,
+        "launch_timeout_seconds": 300,
+        "budget_seconds": 120,
+        "timeout_ms": 5000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "ec2_launch_probe",
+      "build": "static",
+      "params": {
+        "mode": "spot_price",
+        "target_instance_type": "i4g.2xlarge",
+        "target_zone": "us-east-2c",
+        "interval_ms": 2000,
+        "launch_timeout_seconds": 300,
+        "budget_seconds": 120,
+        "timeout_ms": 5000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "ec2_launch_probe",
+      "build": "static",
+      "params": {
+        "mode": "spot_price",
+        "target_instance_type": "m6id.2xlarge",
+        "target_zone": "us-east-2c",
+        "interval_ms": 2000,
+        "launch_timeout_seconds": 300,
+        "budget_seconds": 120,
+        "timeout_ms": 5000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "ec2_launch_probe",
+      "build": "static",
+      "params": {
+        "mode": "spot_price",
+        "target_instance_type": "i8g.4xlarge",
+        "target_zone": "us-east-2c",
+        "interval_ms": 2000,
+        "launch_timeout_seconds": 300,
+        "budget_seconds": 120,
+        "timeout_ms": 5000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "ec2_launch_probe",
+      "build": "static",
+      "params": {
+        "mode": "spot_price",
+        "target_instance_type": "i7i.4xlarge",
+        "target_zone": "us-east-2c",
+        "interval_ms": 2000,
+        "launch_timeout_seconds": 300,
+        "budget_seconds": 120,
+        "timeout_ms": 5000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "ec2_launch_probe",
+      "build": "static",
+      "params": {
+        "mode": "spot_price",
+        "target_instance_type": "c8gn.16xlarge",
+        "target_zone": "us-east-2c",
+        "interval_ms": 2000,
+        "launch_timeout_seconds": 300,
+        "budget_seconds": 120,
+        "timeout_ms": 5000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "ec2_launch_probe",
+      "build": "static",
+      "params": {
+        "mode": "spot_price",
+        "target_instance_type": "c8gn.24xlarge",
+        "target_zone": "us-east-2c",
+        "interval_ms": 2000,
+        "launch_timeout_seconds": 300,
+        "budget_seconds": 120,
+        "timeout_ms": 5000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "ec2_launch_probe",
+      "build": "static",
+      "params": {
+        "mode": "spot_price",
+        "target_instance_type": "c8i.24xlarge",
+        "target_zone": "us-east-2c",
+        "interval_ms": 2000,
+        "launch_timeout_seconds": 300,
+        "budget_seconds": 120,
+        "timeout_ms": 5000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "ec2_launch_probe",
+      "build": "static",
+      "params": {
+        "mode": "spot_price",
+        "target_instance_type": "c8a.24xlarge",
+        "target_zone": "us-east-2c",
+        "interval_ms": 2000,
+        "launch_timeout_seconds": 300,
+        "budget_seconds": 120,
+        "timeout_ms": 5000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "ec2_launch_probe",
+      "build": "static",
+      "params": {
+        "mode": "spot_price",
+        "target_instance_type": "c8i.2xlarge",
+        "target_zone": "us-east-2a",
+        "interval_ms": 2000,
+        "launch_timeout_seconds": 300,
+        "budget_seconds": 120,
+        "timeout_ms": 5000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "ec2_launch_probe",
+      "build": "static",
+      "params": {
+        "mode": "spot_price",
+        "target_instance_type": "c8i.2xlarge",
+        "target_zone": "us-east-2b",
+        "interval_ms": 2000,
+        "launch_timeout_seconds": 300,
+        "budget_seconds": 120,
+        "timeout_ms": 5000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "ec2_launch_probe",
+      "build": "static",
+      "params": {
+        "mode": "spot_price",
+        "target_instance_type": "c8g.2xlarge",
+        "target_zone": "us-east-2b",
+        "interval_ms": 2000,
+        "launch_timeout_seconds": 300,
+        "budget_seconds": 120,
+        "timeout_ms": 5000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "ec2_launch_probe",
+      "build": "static",
+      "params": {
+        "mode": "spot_price",
+        "target_instance_type": "c8gn.16xlarge",
+        "target_zone": "us-east-2b",
+        "interval_ms": 2000,
+        "launch_timeout_seconds": 300,
+        "budget_seconds": 120,
+        "timeout_ms": 5000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "ec2_launch_probe",
+      "build": "static",
+      "params": {
+        "mode": "spot_price",
+        "target_instance_type": "c8i.2xlarge",
+        "target_zone": "us-east-1a",
+        "interval_ms": 2000,
+        "launch_timeout_seconds": 300,
+        "budget_seconds": 120,
+        "timeout_ms": 5000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "ec2_launch_probe",
+      "build": "static",
+      "params": {
+        "mode": "spot_price",
+        "target_instance_type": "c8i.2xlarge",
+        "target_zone": "us-west-2a",
+        "interval_ms": 2000,
+        "launch_timeout_seconds": 300,
+        "budget_seconds": 120,
+        "timeout_ms": 5000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "ec2_launch_probe",
+      "build": "static",
+      "params": {
+        "mode": "spot_price",
+        "target_instance_type": "c8i.2xlarge",
+        "target_zone": "eu-west-1a",
+        "interval_ms": 2000,
+        "launch_timeout_seconds": 300,
+        "budget_seconds": 120,
+        "timeout_ms": 5000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "ec2_launch_probe",
+      "build": "static",
+      "params": {
+        "mode": "spot_price",
+        "target_instance_type": "c8i.2xlarge",
+        "target_zone": "eu-central-1a",
+        "interval_ms": 2000,
+        "launch_timeout_seconds": 300,
+        "budget_seconds": 120,
+        "timeout_ms": 5000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "ec2_launch_probe",
+      "build": "static",
+      "params": {
+        "mode": "spot_price",
+        "target_instance_type": "c8i.2xlarge",
+        "target_zone": "ap-northeast-1a",
+        "interval_ms": 2000,
+        "launch_timeout_seconds": 300,
+        "budget_seconds": 120,
+        "timeout_ms": 5000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "ec2_launch_probe",
+      "build": "static",
+      "params": {
+        "mode": "spot_price",
+        "target_instance_type": "c8i.2xlarge",
+        "target_zone": "ap-southeast-1a",
+        "interval_ms": 2000,
+        "launch_timeout_seconds": 300,
+        "budget_seconds": 120,
+        "timeout_ms": 5000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "http_get",
+      "build": "static",
+      "params": {
+        "object_bytes": 16777216,
+        "key": "http_get/v1/16777216",
+        "connection": "new",
+        "budget_seconds": 120,
+        "gap_mean_ms": 200,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "http_get",
+      "build": "static",
+      "params": {
+        "object_bytes": 4096,
+        "key": "http_get/v1/4096",
+        "connection": "reused",
+        "budget_seconds": 120,
+        "gap_mean_ms": 100,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "http_get",
+      "build": "static",
+      "params": {
+        "object_bytes": 4096,
+        "key": "http_get/v1/4096",
+        "connection": "new",
+        "budget_seconds": 120,
+        "gap_mean_ms": 100,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "http_get",
+      "build": "static",
+      "params": {
+        "object_bytes": 4096,
+        "key": "http_get/v1/aged/4096",
+        "key_pool_size": 51,
+        "aged_days": 2,
+        "connection": "reused",
+        "budget_seconds": 120,
+        "gap_mean_ms": 100,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "http_get",
+      "build": "static",
+      "params": {
+        "object_bytes": 4096,
+        "key": "http_get/v1/aged/4096",
+        "key_pool_size": 51,
+        "aged_days": 2,
+        "connection": "new",
+        "budget_seconds": 120,
+        "gap_mean_ms": 100,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "http_get",
+      "build": "static",
+      "params": {
+        "object_bytes": 4096,
+        "key": "http_get/v1/4096",
+        "connection": "reused",
+        "budget_seconds": 120,
+        "gap_mean_ms": 100,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "http_get",
+      "build": "static",
+      "params": {
+        "object_bytes": 4096,
+        "key": "http_get/v1/4096",
+        "connection": "new",
+        "budget_seconds": 120,
+        "gap_mean_ms": 100,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "http_get",
+      "build": "static",
+      "params": {
+        "object_bytes": 4096,
+        "key": "http_get/v1/aged/4096",
+        "key_pool_size": 51,
+        "aged_days": 2,
+        "connection": "reused",
+        "budget_seconds": 120,
+        "gap_mean_ms": 100,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "http_get",
+      "build": "static",
+      "params": {
+        "object_bytes": 4096,
+        "key": "http_get/v1/aged/4096",
+        "key_pool_size": 51,
+        "aged_days": 2,
+        "connection": "new",
+        "budget_seconds": 120,
+        "gap_mean_ms": 100,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "http_get",
+      "build": "static",
+      "params": {
+        "object_bytes": 4096,
+        "key": "http_get/v1/4096",
+        "connection": "reused",
+        "budget_seconds": 120,
+        "gap_mean_ms": 100,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "http_get",
+      "build": "static",
+      "params": {
+        "object_bytes": 4096,
+        "key": "http_get/v1/4096",
+        "connection": "new",
+        "budget_seconds": 120,
+        "gap_mean_ms": 100,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "http_get",
+      "build": "static",
+      "params": {
+        "object_bytes": 4096,
+        "key": "http_get/v1/aged/4096",
+        "key_pool_size": 51,
+        "aged_days": 2,
+        "connection": "reused",
+        "budget_seconds": 120,
+        "gap_mean_ms": 100,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "http_get",
+      "build": "static",
+      "params": {
+        "object_bytes": 4096,
+        "key": "http_get/v1/aged/4096",
+        "key_pool_size": 51,
+        "aged_days": 2,
+        "connection": "new",
+        "budget_seconds": 120,
+        "gap_mean_ms": 100,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "http_get",
+      "build": "static",
+      "params": {
+        "object_bytes": 4096,
+        "key": "http_get/v1/4096",
+        "connection": "reused",
+        "budget_seconds": 120,
+        "gap_mean_ms": 100,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "http_get",
+      "build": "static",
+      "params": {
+        "object_bytes": 4096,
+        "key": "http_get/v1/4096",
+        "connection": "new",
+        "budget_seconds": 120,
+        "gap_mean_ms": 100,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "http_get",
+      "build": "static",
+      "params": {
+        "object_bytes": 4096,
+        "key": "http_get/v1/aged/4096",
+        "key_pool_size": 51,
+        "aged_days": 2,
+        "connection": "reused",
+        "budget_seconds": 120,
+        "gap_mean_ms": 100,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "http_get",
+      "build": "static",
+      "params": {
+        "object_bytes": 4096,
+        "key": "http_get/v1/aged/4096",
+        "key_pool_size": 51,
+        "aged_days": 2,
+        "connection": "new",
+        "budget_seconds": 120,
+        "gap_mean_ms": 100,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "http_get",
+      "build": "static",
+      "params": {
+        "object_bytes": 4096,
+        "key": "http_get/v1/4096",
+        "connection": "reused",
+        "budget_seconds": 120,
+        "gap_mean_ms": 100,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "http_get",
+      "build": "static",
+      "params": {
+        "object_bytes": 4096,
+        "key": "http_get/v1/4096",
+        "connection": "new",
+        "budget_seconds": 120,
+        "gap_mean_ms": 100,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "http_get",
+      "build": "static",
+      "params": {
+        "object_bytes": 4096,
+        "key": "http_get/v1/aged/4096",
+        "key_pool_size": 51,
+        "aged_days": 2,
+        "connection": "reused",
+        "budget_seconds": 120,
+        "gap_mean_ms": 100,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "http_get",
+      "build": "static",
+      "params": {
+        "object_bytes": 4096,
+        "key": "http_get/v1/aged/4096",
+        "key_pool_size": 51,
+        "aged_days": 2,
+        "connection": "new",
+        "budget_seconds": 120,
+        "gap_mean_ms": 100,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "http_get",
+      "build": "static",
+      "params": {
+        "object_bytes": 4096,
+        "key": "http_get/v1/4096",
+        "connection": "reused",
+        "budget_seconds": 120,
+        "gap_mean_ms": 100,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "http_get",
+      "build": "static",
+      "params": {
+        "object_bytes": 4096,
+        "key": "http_get/v1/4096",
+        "connection": "new",
+        "budget_seconds": 120,
+        "gap_mean_ms": 100,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "http_get",
+      "build": "static",
+      "params": {
+        "object_bytes": 4096,
+        "key": "http_get/v1/aged/4096",
+        "key_pool_size": 51,
+        "aged_days": 2,
+        "connection": "reused",
+        "budget_seconds": 120,
+        "gap_mean_ms": 100,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "http_get",
+      "build": "static",
+      "params": {
+        "object_bytes": 4096,
+        "key": "http_get/v1/aged/4096",
+        "key_pool_size": 51,
+        "aged_days": 2,
+        "connection": "new",
+        "budget_seconds": 120,
+        "gap_mean_ms": 100,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "http_get",
+      "build": "static",
+      "params": {
+        "object_bytes": 4096,
+        "key": "http_get/v1/4096",
+        "connection": "reused",
+        "budget_seconds": 120,
+        "gap_mean_ms": 100,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "http_get",
+      "build": "static",
+      "params": {
+        "object_bytes": 4096,
+        "key": "http_get/v1/4096",
+        "connection": "new",
+        "budget_seconds": 120,
+        "gap_mean_ms": 100,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "http_get",
+      "build": "static",
+      "params": {
+        "object_bytes": 4096,
+        "key": "http_get/v1/aged/4096",
+        "key_pool_size": 51,
+        "aged_days": 2,
+        "connection": "reused",
+        "budget_seconds": 120,
+        "gap_mean_ms": 100,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    },
+    {
+      "benchmark": "http_get",
+      "build": "static",
+      "params": {
+        "object_bytes": 4096,
+        "key": "http_get/v1/aged/4096",
+        "key_pool_size": 51,
+        "aged_days": 2,
+        "connection": "new",
+        "budget_seconds": 120,
+        "gap_mean_ms": 100,
+        "timeout_ms": 10000,
+        "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+        "resolv_conf": "/etc/resolv.conf",
+        "auth": "sigv4"
+      },
+      "az_zone": "us-east-2b"
+    }
+  ],
+  "services": {
+    "s3_fixtures": {
+      "role_session_name": "ledgermath-9cc3747b-3243-4f21-8bd9-fc412b6ad26c",
+      "asked_at": "2026-12-08T04:42:03.892647663Z",
+      "expires_at": "2026-12-08T05:42:04+00:00"
+    },
+    "s3_scratch": {
+      "role_session_name": "ledgermath-9cc3747b-3243-4f21-8bd9-fc412b6ad26c",
+      "asked_at": "2026-12-08T04:42:49.328155054Z",
+      "expires_at": "2026-12-08T05:42:49+00:00"
+    },
+    "s3_express": {
+      "role_session_name": "ledgermath-9cc3747b-3243-4f21-8bd9-fc412b6ad26c",
+      "asked_at": "2026-12-08T04:42:27.563717778Z",
+      "expires_at": "2026-12-08T05:42:27+00:00",
+      "sessions_asked": 11,
+      "last_session_expires_at": "2026-12-08T04:52:31+00:00"
+    }
+  },
+  "ended_at": "2026-12-08T04:47:49.877457795Z"
+}
