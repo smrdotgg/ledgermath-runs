@@ -1,0 +1,47 @@
+{
+  "schema": "ledgermath.run/1",
+  "id": "01a253a2-43ed-7799-93b3-f8553b9b0b92",
+  "boot": "4409510d-6b73-47a3-936f-28b78f58f20d",
+  "started_at": "2026-12-08T03:11:12.877036321Z",
+  "ended_at": "2026-12-08T03:11:26.925371171Z",
+  "benchmark": "disk_read_io_uring",
+  "params": {
+    "disk": "gp3_16k",
+    "dir": "/mnt/lm/gp3_16k",
+    "access": "random",
+    "request_bytes": 4096,
+    "queue_depth": 1,
+    "span_bytes": 1073741824
+  },
+  "samples": 10,
+  "source_commit": "28531ddacd3902d2d911485b5c3640a7d68041cd",
+  "source": "sha256:62cf7c246d4efb56cdee30be096c3131173b26e1eaecc4359279f0d5b602ef6e",
+  "binary": {
+    "blob": "sha256:6016d9c9b98f657f6a9398eba215e4562d927838e5133e5f3d1270e05336106f",
+    "build": "static",
+    "compiler": "cc (GCC) 11.5.0 20240719 (Red Hat 11.5.0-5)",
+    "command": "mkdir -p build/static\ncc -O3 -march=native -std=c11 -Wall -Wextra -D_GNU_SOURCE -static -I../harness/c -o build/static/disk_read_io_uring disk_read_io_uring.c ../harness/c/lm.c ../harness/c/lm_event.c ../harness/c/lm_disk.c ../harness/c/lm_hist.c ../harness/c/lm_deferred.c",
+    "resolved_flags": "sha256:5bca088f7256d311399c93b9f569b2340b770548beea3797ec4754adbcd12785"
+  },
+  "provider": {
+    "name": "aws",
+    "instance_type": "m6id.2xlarge",
+    "region": "us-east-2",
+    "availability_zone": "us-east-2c",
+    "availability_zone_id": "use2-az3",
+    "image_id": "ami-03499a87bbb39a09a",
+    "instance_id": "i-0a204a3b2796a474a"
+  },
+  "environment": {
+    "before": "sha256:393db7c51600438d5713b29cd14b559cda5a8a4f3ae6b40c524f44cb66e79310",
+    "after": "sha256:69fabc37dd472e220ce7d44a3f213f5e9723f2c9f447fb5347f1e6aff892cdba"
+  },
+  "runner": "sha256:70aa91f99a24f613efec3ab8544c0fb4c32768a59d6eb063e0d0dc53e0ed6514",
+  "exit": {
+    "code": 0
+  },
+  "stdout": "sha256:b1e45650796f12c258d26ea0a672eab839ac32accd668bc71c97bfa2aaabf527",
+  "stdout_bytes": 7838,
+  "stdout_lines": 53,
+  "stderr": "sha256:b7b615deea0eefce804324714a1e635ac55d13152bb17bad5b9c7177aa406221"
+}

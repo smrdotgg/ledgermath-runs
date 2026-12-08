@@ -1,0 +1,47 @@
+{
+  "schema": "ledgermath.run/1",
+  "id": "01a253a3-dd5e-77e1-8a86-66df29dd624c",
+  "boot": "4409510d-6b73-47a3-936f-28b78f58f20d",
+  "started_at": "2026-12-08T03:12:57.694463114Z",
+  "ended_at": "2026-12-08T03:13:21.318444796Z",
+  "benchmark": "disk_read_io_uring",
+  "params": {
+    "disk": "gp3_16k",
+    "dir": "/mnt/lm/gp3_16k",
+    "access": "random",
+    "request_bytes": 4096,
+    "queue_depth": 256,
+    "span_bytes": 1073741824
+  },
+  "samples": 10,
+  "source_commit": "28531ddacd3902d2d911485b5c3640a7d68041cd",
+  "source": "sha256:62cf7c246d4efb56cdee30be096c3131173b26e1eaecc4359279f0d5b602ef6e",
+  "binary": {
+    "blob": "sha256:6016d9c9b98f657f6a9398eba215e4562d927838e5133e5f3d1270e05336106f",
+    "build": "static",
+    "compiler": "cc (GCC) 11.5.0 20240719 (Red Hat 11.5.0-5)",
+    "command": "mkdir -p build/static\ncc -O3 -march=native -std=c11 -Wall -Wextra -D_GNU_SOURCE -static -I../harness/c -o build/static/disk_read_io_uring disk_read_io_uring.c ../harness/c/lm.c ../harness/c/lm_event.c ../harness/c/lm_disk.c ../harness/c/lm_hist.c ../harness/c/lm_deferred.c",
+    "resolved_flags": "sha256:5bca088f7256d311399c93b9f569b2340b770548beea3797ec4754adbcd12785"
+  },
+  "provider": {
+    "name": "aws",
+    "instance_type": "m6id.2xlarge",
+    "region": "us-east-2",
+    "availability_zone": "us-east-2c",
+    "availability_zone_id": "use2-az3",
+    "image_id": "ami-03499a87bbb39a09a",
+    "instance_id": "i-0a204a3b2796a474a"
+  },
+  "environment": {
+    "before": "sha256:2d09473cdd030e657a536aea7a39052926c6d836b62ad955f45cf85150cf02b9",
+    "after": "sha256:7a28bc825760e8cd9a15be5512c60250afb0ce9a2f63bf27158a483813ba8c27"
+  },
+  "runner": "sha256:70aa91f99a24f613efec3ab8544c0fb4c32768a59d6eb063e0d0dc53e0ed6514",
+  "exit": {
+    "code": 0
+  },
+  "stdout": "sha256:087e12bed6750c5243b85f61de3e627d8826966cf91705e5d074796404596264",
+  "stdout_bytes": 7632,
+  "stdout_lines": 61,
+  "stderr": "sha256:15ccf0783bc5e8df2ea0a145aaaa0822ef282b20d1756f8f189577b99ccdc527"
+}
