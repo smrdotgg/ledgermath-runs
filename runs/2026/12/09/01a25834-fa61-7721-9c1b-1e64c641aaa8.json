@@ -1,0 +1,43 @@
+{
+  "schema": "ledgermath.run/1",
+  "id": "01a25834-fa61-7721-9c1b-1e64c641aaa8",
+  "boot": "e420c9e7-1bab-4ace-b370-153e8c182e01",
+  "started_at": "2026-12-09T00:29:56.705421987Z",
+  "ended_at": "2026-12-09T00:30:13.525020720Z",
+  "benchmark": "hash",
+  "params": {
+    "algorithm": "sha256",
+    "size_bytes": 64
+  },
+  "samples": 10,
+  "source_commit": "c11da7b6385c58f0a8508fdfc172b03acc8fc1f7",
+  "source": "sha256:0791af51d5a8579883886bdcc845e5a0327a052afa76b0cea9266a472935d1bd",
+  "binary": {
+    "blob": "sha256:0408725779283ad4580dbaf3e277560c522942a8886d80c6ee35909acb763c23",
+    "build": "static",
+    "compiler": "cc (GCC) 11.5.0 20240719 (Red Hat 11.5.0-5)",
+    "command": "mkdir -p build/static/obj\ncc -O3 -std=c11 -D_GNU_SOURCE -DBLAKE3_USE_NEON=1 -Ivendor/blake3 -c vendor/blake3/blake3.c -o build/static/obj/blake3.o\nmkdir -p build/static/obj\ncc -O3 -std=c11 -D_GNU_SOURCE -DBLAKE3_USE_NEON=1 -Ivendor/blake3 -c vendor/blake3/blake3_dispatch.c -o build/static/obj/blake3_dispatch.o\nmkdir -p build/static/obj\ncc -O3 -std=c11 -D_GNU_SOURCE -DBLAKE3_USE_NEON=1 -Ivendor/blake3 -c vendor/blake3/blake3_portable.c -o build/static/obj/blake3_portable.o\nmkdir -p build/static/obj\ncc -O3 -std=c11 -D_GNU_SOURCE -DBLAKE3_USE_NEON=1 -Ivendor/blake3 -c vendor/blake3/blake3_neon.c -o build/static/obj/blake3_neon.o\nmkdir -p build/static\ncc -O3 -march=native -std=c11 -Wall -Wextra -Werror -D_GNU_SOURCE -static -I../harness/c -Ivendor/blake3 -Ivendor/xxhash -o build/static/hash \\\n\thash.c ../harness/c/lm.c ../harness/c/lm_fixed.c build/static/obj/blake3.o build/static/obj/blake3_dispatch.o build/static/obj/blake3_portable.o build/static/obj/blake3_neon.o -pthread",
+    "resolved_flags": "sha256:639ea92186fa6530d4d8c461cd5061c960c0f42a97107694851da38a98bb28a9"
+  },
+  "provider": {
+    "name": "aws",
+    "instance_type": "i8g.4xlarge",
+    "region": "us-east-2",
+    "availability_zone": "us-east-2c",
+    "availability_zone_id": "use2-az3",
+    "image_id": "ami-0c733c932f5acc836",
+    "instance_id": "i-09b143bc173cabffe"
+  },
+  "environment": {
+    "before": "sha256:141a83696c5c7a94d65283ee928436d7d76e453a58544c45259a71db1b900aa2",
+    "after": "sha256:0289fb9fb64be50ffbaf875302b2ca24f565b380fedde7e4a29c905ebb812f41"
+  },
+  "runner": "sha256:455f6daf8d51223152dd13da4391a8b05df5a05ec303a5270b4742e1f146b021",
+  "exit": {
+    "code": 0
+  },
+  "stdout": "sha256:f292d19e434a1bd8a1203218e5eb1de9f143f9ce4d7da238d8b640569b8962bd",
+  "stdout_bytes": 5632,
+  "stdout_lines": 76,
+  "stderr": "sha256:e0c8179469f7bf45e3bd33d221d455c6dc4c29183db928c29a59c0f893bf0ca9"
+}

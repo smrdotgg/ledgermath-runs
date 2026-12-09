@@ -1,0 +1,61 @@
+{
+  "schema": "ledgermath.run/1",
+  "id": "01a2584e-c69f-7179-a8da-306a83c1aebb",
+  "boot": "c0d14086-40d8-4e10-8eb2-8571a0e521f7",
+  "started_at": "2026-12-09T00:58:07.391537458Z",
+  "ended_at": "2026-12-09T00:58:16.076951469Z",
+  "benchmark": "s3_throughput",
+  "params": {
+    "object_bytes": 16777216,
+    "key": "http_get/v1/16777216",
+    "concurrency": 1,
+    "duration_ms": 2000,
+    "timeout_ms": 10000,
+    "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+    "resolv_conf": "/etc/resolv.conf",
+    "auth": "sigv4"
+  },
+  "samples": 3,
+  "service": {
+    "name": "s3_fixtures_eu_west_1",
+    "inputs": {
+      "endpoint": "https://remotefixtureseuwest1-0e46de3.s3.eu-west-1.amazonaws.com",
+      "region": "eu-west-1"
+    },
+    "secret_inputs": [
+      "aws_access_key_id",
+      "aws_secret_access_key",
+      "aws_session_token"
+    ]
+  },
+  "source_commit": "c11da7b6385c58f0a8508fdfc172b03acc8fc1f7",
+  "source": "sha256:0791af51d5a8579883886bdcc845e5a0327a052afa76b0cea9266a472935d1bd",
+  "binary": {
+    "blob": "sha256:420aece293030a181c715b1f9e25f98a82ff87a0cd51791bfa6b46801e863b4a",
+    "build": "static",
+    "compiler": "cc (GCC) 11.5.0 20240719 (Red Hat 11.5.0-5)",
+    "command": "aws-lc: AWS-LC 5.14.0 is already built in /var/tmp/ledgermath/aws-lc, from the archive with sha256 8895a9d2434e875e009e652a1015f9c2c275261634c7132253ca5aa60d266888, by the same tools and flags:\naws-lc:   version 5.14.0\naws-lc:   archive sha256 8895a9d2434e875e009e652a1015f9c2c275261634c7132253ca5aa60d266888\naws-lc:   cmake flags -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DDISABLE_GO=ON -DDISABLE_PERL=ON -DBUILD_TESTING=OFF -DBUILD_TOOL=OFF -DENABLE_CRYPTO_POLICIES=OFF\naws-lc:   c and c++ flags -ffile-prefix-map=/var/tmp/ledgermath/aws-lc/src=aws-lc-5.14.0 -ffile-prefix-map=/var/tmp/ledgermath/aws-lc/build=build\naws-lc:   targets crypto ssl\naws-lc:   cc cc (GCC) 11.5.0 20240719 (Red Hat 11.5.0-5)\naws-lc:   c++ g++ (GCC) 11.5.0 20240719 (Red Hat 11.5.0-5)\naws-lc:   cmake version 3.22.2\nmkdir -p build/static\ncc -O3 -march=native -std=c11 -Wall -Wextra -D_GNU_SOURCE -static -I../harness/c -I/var/tmp/ledgermath/aws-lc/src/include -DLM_AWS_LC_VERSION='\"5.14.0\"' -DLM_AWS_LC_SHA256='\"8895a9d2434e875e009e652a1015f9c2c275261634c7132253ca5aa60d266888\"' -o build/static/s3_throughput s3_throughput.c ../harness/c/lm.c ../harness/c/lm_lines.c ../harness/c/lm_dns.c ../harness/c/lm_http.c ../harness/c/lm_sigv4.c ../harness/c/lm_tls.c ../harness/c/lm_s3_common.c ../harness/c/lm_event.c ../harness/c/lm_hist.c /var/tmp/ledgermath/aws-lc/build/ssl/libssl.a /var/tmp/ledgermath/aws-lc/build/crypto/libcrypto.a -lm -pthread\n/usr/bin/ld: /var/tmp/ledgermath/aws-lc/build/crypto/libcrypto.a(socket_helper.c.o): in function `bio_ip_and_port_to_socket_and_addr':\nsocket_helper.c:(.text.bio_ip_and_port_to_socket_and_addr+0x58): warning: Using 'getaddrinfo' in statically linked applications requires at runtime the shared libraries from the glibc version used for linking",
+    "resolved_flags": "sha256:639ea92186fa6530d4d8c461cd5061c960c0f42a97107694851da38a98bb28a9"
+  },
+  "provider": {
+    "name": "aws",
+    "instance_type": "c8gn.24xlarge",
+    "region": "us-east-2",
+    "availability_zone": "us-east-2c",
+    "availability_zone_id": "use2-az3",
+    "image_id": "ami-0c733c932f5acc836",
+    "instance_id": "i-0dc4b5d686e24f251"
+  },
+  "environment": {
+    "before": "sha256:ea150e8bc877fe2809ba88a15483ccb03b3dae22ea5d09031a534bbabb512066",
+    "after": "sha256:55d766bed94305ddec92f9526a36003c16cae0339dfd23e7b88e71745ba33e7d"
+  },
+  "runner": "sha256:455f6daf8d51223152dd13da4391a8b05df5a05ec303a5270b4742e1f146b021",
+  "exit": {
+    "code": 0
+  },
+  "stdout": "sha256:c2f14b0d2e276ec6a7a9277cba637b50c34a168efeac7f4cf963296a2ea7be46",
+  "stdout_bytes": 12772,
+  "stdout_lines": 33,
+  "stderr": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}
