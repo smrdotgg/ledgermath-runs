@@ -1,0 +1,64 @@
+{
+  "schema": "ledgermath.run/1",
+  "id": "01a25700-7042-7631-8c7d-dcbc7a9cbf67",
+  "boot": "36f05784-e959-41b0-8984-9c594d908c2e",
+  "started_at": "2026-12-08T18:52:56.258164297Z",
+  "ended_at": "2026-12-08T18:52:58.267158202Z",
+  "benchmark": "s3_throughput",
+  "params": {
+    "object_bytes": 10737418240,
+    "key": "http_get/v1/10737418240",
+    "range_bytes": 16777216,
+    "concurrency": 256,
+    "duration_ms": 60000,
+    "timeout_ms": 30000,
+    "checksum": "crc32c",
+    "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+    "resolv_conf": "/etc/resolv.conf",
+    "auth": "s3express"
+  },
+  "samples": 2,
+  "service": {
+    "name": "s3_express",
+    "inputs": {
+      "endpoint": "https://lm-production-runs-759872987356--use2-az2--x-s3.s3express-use2-az2.us-east-2.amazonaws.com",
+      "region": "us-east-2",
+      "zone_id": "use2-az2"
+    },
+    "secret_inputs": [
+      "aws_access_key_id",
+      "aws_secret_access_key",
+      "aws_session_token"
+    ]
+  },
+  "source_commit": "7b76a4ea7b23eeb6af95082731c1ad4227c97d56",
+  "source": "sha256:6a9a2b01f62378a3d910c0db26721b15725a4a428952e3eee45c2dc28d92248e",
+  "binary": {
+    "blob": "sha256:d97126a479d1104344e48de35851507cc4888db750dc0918b3a1e3c4c5926bbe",
+    "build": "static",
+    "compiler": "cc (GCC) 11.5.0 20240719 (Red Hat 11.5.0-5)",
+    "command": "aws-lc: AWS-LC 5.14.0 is already built in /var/tmp/ledgermath/aws-lc, from the archive with sha256 8895a9d2434e875e009e652a1015f9c2c275261634c7132253ca5aa60d266888, by the same tools and flags:\naws-lc:   version 5.14.0\naws-lc:   archive sha256 8895a9d2434e875e009e652a1015f9c2c275261634c7132253ca5aa60d266888\naws-lc:   cmake flags -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DDISABLE_GO=ON -DDISABLE_PERL=ON -DBUILD_TESTING=OFF -DBUILD_TOOL=OFF -DENABLE_CRYPTO_POLICIES=OFF\naws-lc:   c and c++ flags -ffile-prefix-map=/var/tmp/ledgermath/aws-lc/src=aws-lc-5.14.0 -ffile-prefix-map=/var/tmp/ledgermath/aws-lc/build=build\naws-lc:   targets crypto ssl\naws-lc:   cc cc (GCC) 11.5.0 20240719 (Red Hat 11.5.0-5)\naws-lc:   c++ g++ (GCC) 11.5.0 20240719 (Red Hat 11.5.0-5)\naws-lc:   cmake version 3.22.2\nmkdir -p build/static\ncc -O3 -march=native -std=c11 -Wall -Wextra -D_GNU_SOURCE -static -I../harness/c -I/var/tmp/ledgermath/aws-lc/src/include -DLM_AWS_LC_VERSION='\"5.14.0\"' -DLM_AWS_LC_SHA256='\"8895a9d2434e875e009e652a1015f9c2c275261634c7132253ca5aa60d266888\"' -o build/static/s3_throughput s3_throughput.c ../harness/c/lm.c ../harness/c/lm_lines.c ../harness/c/lm_dns.c ../harness/c/lm_http.c ../harness/c/lm_sigv4.c ../harness/c/lm_tls.c ../harness/c/lm_s3_common.c ../harness/c/lm_event.c ../harness/c/lm_hist.c /var/tmp/ledgermath/aws-lc/build/ssl/libssl.a /var/tmp/ledgermath/aws-lc/build/crypto/libcrypto.a -lm -pthread\n/usr/bin/ld: /var/tmp/ledgermath/aws-lc/build/crypto/libcrypto.a(socket_helper.c.o): in function `bio_ip_and_port_to_socket_and_addr':\nsocket_helper.c:(.text.bio_ip_and_port_to_socket_and_addr+0x58): warning: Using 'getaddrinfo' in statically linked applications requires at runtime the shared libraries from the glibc version used for linking",
+    "resolved_flags": "sha256:639ea92186fa6530d4d8c461cd5061c960c0f42a97107694851da38a98bb28a9"
+  },
+  "provider": {
+    "name": "aws",
+    "instance_type": "c8gn.24xlarge",
+    "region": "us-east-2",
+    "availability_zone": "us-east-2c",
+    "availability_zone_id": "use2-az3",
+    "image_id": "ami-0c733c932f5acc836",
+    "instance_id": "i-05f6b423ef9f0e644"
+  },
+  "environment": {
+    "before": "sha256:be53abaa43d26d4ed50bc590481e83b459f70615ba358e6eaacbdaf37a2fd539",
+    "after": "sha256:25c7e2d5b13fa81c680092c7e4372e51a183f2e32b925e93738dcf5dd13f8fd9"
+  },
+  "runner": "sha256:455f6daf8d51223152dd13da4391a8b05df5a05ec303a5270b4742e1f146b021",
+  "exit": {
+    "code": 0
+  },
+  "stdout": "sha256:1be07c9d1df7c0af4f9274ba90c9c7ce554053ebfe4acab6eb9b6552699d0baf",
+  "stdout_bytes": 30791,
+  "stdout_lines": 63,
+  "stderr": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}
