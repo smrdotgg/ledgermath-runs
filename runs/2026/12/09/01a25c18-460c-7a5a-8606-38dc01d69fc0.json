@@ -1,0 +1,47 @@
+{
+  "schema": "ledgermath.run/1",
+  "id": "01a25c18-460c-7a5a-8606-38dc01d69fc0",
+  "boot": "4e985ec3-bfa7-4761-9f41-81ecd8a509f6",
+  "started_at": "2026-12-09T18:37:04.396725734Z",
+  "ended_at": "2026-12-09T18:37:28.015829907Z",
+  "benchmark": "disk_read_io_uring",
+  "params": {
+    "disk": "io2_32k",
+    "dir": "/mnt/lm/io2_32k",
+    "access": "random",
+    "request_bytes": 4096,
+    "queue_depth": 64,
+    "span_bytes": 1073741824
+  },
+  "samples": 10,
+  "source_commit": "7faadb0facfa78b241a69cdf8cf6920a27695397",
+  "source": "sha256:7c4e03ee051a9bfce563e8c39a742e9cd9e45f685c226a8e0f686f8b0639d03f",
+  "binary": {
+    "blob": "sha256:e2360e20ac5c3f70f430626b95be46b9c73c27ff61dfbab069bccac72fb16b79",
+    "build": "static",
+    "compiler": "cc (GCC) 11.5.0 20240719 (Red Hat 11.5.0-5)",
+    "command": "mkdir -p build/static\ncc -O3 -march=native -std=c11 -Wall -Wextra -D_GNU_SOURCE -static -I../harness/c -o build/static/disk_read_io_uring disk_read_io_uring.c ../harness/c/lm.c ../harness/c/lm_event.c ../harness/c/lm_disk.c ../harness/c/lm_hist.c ../harness/c/lm_deferred.c -pthread",
+    "resolved_flags": "sha256:639ea92186fa6530d4d8c461cd5061c960c0f42a97107694851da38a98bb28a9"
+  },
+  "provider": {
+    "name": "aws",
+    "instance_type": "c8gn.24xlarge",
+    "region": "us-east-2",
+    "availability_zone": "us-east-2c",
+    "availability_zone_id": "use2-az3",
+    "image_id": "ami-0c733c932f5acc836",
+    "instance_id": "i-029477d6088fdceb6"
+  },
+  "environment": {
+    "before": "sha256:89e62202aa060894f5210d69769ea7dcedb392f3a8f14ad5b29fc3fb61ff0e71",
+    "after": "sha256:dd50a1e9b554f380ffff951a095c5fe1867e9e858edfaeedba83d118eb2ebde2"
+  },
+  "runner": "sha256:7fe49beb314eff4e41e49a5eb0bf11ab24e6f758fe6b729f54733841a4a7a73d",
+  "exit": {
+    "code": 0
+  },
+  "stdout": "sha256:2d5d3785d9f22d3f52af6bfda809ed147419d16e92ada72216392665e6d42e6a",
+  "stdout_bytes": 7983,
+  "stdout_lines": 63,
+  "stderr": "sha256:0d8aee97dfa71a21b816b6975724262ac96ec36431fbe16e20392db2a467ee24"
+}

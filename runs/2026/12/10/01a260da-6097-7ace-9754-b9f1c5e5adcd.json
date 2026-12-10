@@ -1,0 +1,56 @@
+{
+  "schema": "ledgermath.run/1",
+  "id": "01a260da-6097-7ace-9754-b9f1c5e5adcd",
+  "boot": "9239a8f2-01e4-4b07-b443-9baa60229140",
+  "started_at": "2026-12-10T16:47:34.039081685Z",
+  "ended_at": "2026-12-10T16:47:35.111252339Z",
+  "benchmark": "net_rtt",
+  "params": {
+    "scope": "same_az",
+    "protocol": "tcp_echo",
+    "size_bytes": 64,
+    "timeout_ms": 5000,
+    "gap_ms": 5
+  },
+  "samples": 200,
+  "service": {
+    "name": "net_peer_same_az",
+    "inputs": {
+      "peer_host": "172.31.32.167",
+      "peer_port": "19700",
+      "peer_zone": "us-east-2c",
+      "peer_instance_type": "c8gn.16xlarge"
+    },
+    "secret_inputs": []
+  },
+  "source_commit": "7faadb0facfa78b241a69cdf8cf6920a27695397",
+  "source": "sha256:7c4e03ee051a9bfce563e8c39a742e9cd9e45f685c226a8e0f686f8b0639d03f",
+  "binary": {
+    "blob": "sha256:8c6873bd18c345e41e0c1631014dbd897330fd67e6fc1ebef74d886f1d8a9fa1",
+    "build": "static",
+    "compiler": "cc (GCC) 11.5.0 20240719 (Red Hat 11.5.0-5)",
+    "command": "mkdir -p build/static\ncc -O3 -march=native -std=c11 -Wall -Wextra -D_GNU_SOURCE -static -I../harness/c -o build/static/net_rtt net_rtt.c ../harness/c/lm.c ../harness/c/lm_event.c ../harness/c/lm_dns.c ../harness/c/lm_net.c ../harness/c/lm_hist.c -pthread",
+    "resolved_flags": "sha256:639ea92186fa6530d4d8c461cd5061c960c0f42a97107694851da38a98bb28a9"
+  },
+  "provider": {
+    "name": "aws",
+    "instance_type": "c8gn.16xlarge",
+    "region": "us-east-2",
+    "availability_zone": "us-east-2c",
+    "availability_zone_id": "use2-az3",
+    "image_id": "ami-0c733c932f5acc836",
+    "instance_id": "i-0b0192c6b9104bedd"
+  },
+  "environment": {
+    "before": "sha256:a7e273bfde6ede9cbf476422643cbb2e9d0e640ea845345854b684779b56ac43",
+    "after": "sha256:9b0643c8ababa8b2fd18feba68c3c0860fb69ae72a5c81aa3091320128c6d52d"
+  },
+  "runner": "sha256:7fe49beb314eff4e41e49a5eb0bf11ab24e6f758fe6b729f54733841a4a7a73d",
+  "exit": {
+    "code": 0
+  },
+  "stdout": "sha256:f5d874bddb4de66abc7ac0a541002c1892a05885e1f5042c2d645cbab7a4493f",
+  "stdout_bytes": 30738,
+  "stdout_lines": 416,
+  "stderr": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

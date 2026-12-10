@@ -1,0 +1,66 @@
+{
+  "schema": "ledgermath.run/1",
+  "id": "01a25ec6-d7f2-7e24-a6cf-5a8048e371bf",
+  "boot": "532f8100-d930-441a-80db-a4a14f9c9b76",
+  "started_at": "2026-12-10T07:06:59.442077781Z",
+  "ended_at": "2026-12-10T07:07:08.361451236Z",
+  "benchmark": "s3_put_throughput",
+  "params": {
+    "mode": "put",
+    "object_bytes": 4096,
+    "key_prefix": "scratch/s3_put_throughput/v1",
+    "key_mode": "single_prefix",
+    "concurrency": 64,
+    "duration_ms": 1500,
+    "timeout_ms": 10000,
+    "scheme": "https",
+    "payload_hash": "unsigned",
+    "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+    "resolv_conf": "/etc/resolv.conf",
+    "auth": "s3express"
+  },
+  "samples": 2,
+  "service": {
+    "name": "s3_express",
+    "inputs": {
+      "endpoint": "https://lm-production-runs-759872987356--use2-az2--x-s3.s3express-use2-az2.us-east-2.amazonaws.com",
+      "region": "us-east-2",
+      "zone_id": "use2-az2"
+    },
+    "secret_inputs": [
+      "aws_access_key_id",
+      "aws_secret_access_key",
+      "aws_session_token"
+    ]
+  },
+  "source_commit": "7faadb0facfa78b241a69cdf8cf6920a27695397",
+  "source": "sha256:7c4e03ee051a9bfce563e8c39a742e9cd9e45f685c226a8e0f686f8b0639d03f",
+  "binary": {
+    "blob": "sha256:b454766fca83fd7d1062b317806926ef0ae8de92d3731e4a2da3ae2cb7a83128",
+    "build": "static",
+    "compiler": "cc (GCC) 11.5.0 20240719 (Red Hat 11.5.0-5)",
+    "command": "aws-lc: AWS-LC 5.14.0 is already built in /var/tmp/ledgermath/aws-lc, from the archive with sha256 8895a9d2434e875e009e652a1015f9c2c275261634c7132253ca5aa60d266888, by the same tools and flags:\naws-lc:   version 5.14.0\naws-lc:   archive sha256 8895a9d2434e875e009e652a1015f9c2c275261634c7132253ca5aa60d266888\naws-lc:   cmake flags -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DDISABLE_GO=ON -DDISABLE_PERL=ON -DBUILD_TESTING=OFF -DBUILD_TOOL=OFF -DENABLE_CRYPTO_POLICIES=OFF\naws-lc:   c and c++ flags -ffile-prefix-map=/var/tmp/ledgermath/aws-lc/src=aws-lc-5.14.0 -ffile-prefix-map=/var/tmp/ledgermath/aws-lc/build=build\naws-lc:   targets crypto ssl\naws-lc:   cc cc (GCC) 11.5.0 20240719 (Red Hat 11.5.0-5)\naws-lc:   c++ g++ (GCC) 11.5.0 20240719 (Red Hat 11.5.0-5)\naws-lc:   cmake version 3.22.2\nmkdir -p build/static\ncc -O3 -march=native -std=c11 -Wall -Wextra -D_GNU_SOURCE -static -I../harness/c -I/var/tmp/ledgermath/aws-lc/src/include -DLM_AWS_LC_VERSION='\"5.14.0\"' -DLM_AWS_LC_SHA256='\"8895a9d2434e875e009e652a1015f9c2c275261634c7132253ca5aa60d266888\"' -o build/static/s3_put_throughput s3_put_throughput.c ../harness/c/lm.c ../harness/c/lm_lines.c ../harness/c/lm_dns.c ../harness/c/lm_http.c ../harness/c/lm_sigv4.c ../harness/c/lm_tls.c ../harness/c/lm_s3_common.c ../harness/c/lm_event.c ../harness/c/lm_hist.c /var/tmp/ledgermath/aws-lc/build/ssl/libssl.a /var/tmp/ledgermath/aws-lc/build/crypto/libcrypto.a -lm -pthread\n/usr/bin/ld: /var/tmp/ledgermath/aws-lc/build/crypto/libcrypto.a(socket_helper.c.o): in function `bio_ip_and_port_to_socket_and_addr':\nsocket_helper.c:(.text.bio_ip_and_port_to_socket_and_addr+0x50): warning: Using 'getaddrinfo' in statically linked applications requires at runtime the shared libraries from the glibc version used for linking",
+    "resolved_flags": "sha256:390ec72d15b1354f671fcb7c256ebfa42b511b55904ae9572358e32f75ff0587"
+  },
+  "provider": {
+    "name": "aws",
+    "instance_type": "c8i.2xlarge",
+    "region": "us-east-2",
+    "availability_zone": "us-east-2c",
+    "availability_zone_id": "use2-az3",
+    "image_id": "ami-03499a87bbb39a09a",
+    "instance_id": "i-0e83d5bf023e44de7"
+  },
+  "environment": {
+    "before": "sha256:c184cea86289176b9dbb968ed9ed8459fda73af324b14c8d55279fb69b3c489c",
+    "after": "sha256:4c8ee7f4f7a308571334e3db7983741f081e6f1b323129ecd57555a55b37e35c"
+  },
+  "runner": "sha256:7fe49beb314eff4e41e49a5eb0bf11ab24e6f758fe6b729f54733841a4a7a73d",
+  "exit": {
+    "code": 0
+  },
+  "stdout": "sha256:4a8c8344947dc7eb50e177591849286e3eaed14eb7ba22c142b268854809e5a5",
+  "stdout_bytes": 11642,
+  "stdout_lines": 15,
+  "stderr": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

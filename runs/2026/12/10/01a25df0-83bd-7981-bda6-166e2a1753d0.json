@@ -1,0 +1,47 @@
+{
+  "schema": "ledgermath.run/1",
+  "id": "01a25df0-83bd-7981-bda6-166e2a1753d0",
+  "boot": "446cdb37-a62b-418e-95d6-56de9bd274cf",
+  "started_at": "2026-12-10T03:12:53.181263480Z",
+  "ended_at": "2026-12-10T03:13:15.759680514Z",
+  "benchmark": "disk_read_io_uring",
+  "params": {
+    "disk": "instance_store",
+    "dir": "/mnt/lm/instance-store",
+    "access": "random",
+    "request_bytes": 4096,
+    "queue_depth": 256,
+    "span_bytes": 34359738368
+  },
+  "samples": 10,
+  "source_commit": "7faadb0facfa78b241a69cdf8cf6920a27695397",
+  "source": "sha256:7c4e03ee051a9bfce563e8c39a742e9cd9e45f685c226a8e0f686f8b0639d03f",
+  "binary": {
+    "blob": "sha256:58707d092c47edab06e1888256ef551b735ac9dc96d7c935247f06b5334a1be2",
+    "build": "static",
+    "compiler": "cc (GCC) 11.5.0 20240719 (Red Hat 11.5.0-5)",
+    "command": "mkdir -p build/static\ncc -O3 -march=native -std=c11 -Wall -Wextra -D_GNU_SOURCE -static -I../harness/c -o build/static/disk_read_io_uring disk_read_io_uring.c ../harness/c/lm.c ../harness/c/lm_event.c ../harness/c/lm_disk.c ../harness/c/lm_hist.c ../harness/c/lm_deferred.c -pthread",
+    "resolved_flags": "sha256:5bca088f7256d311399c93b9f569b2340b770548beea3797ec4754adbcd12785"
+  },
+  "provider": {
+    "name": "aws",
+    "instance_type": "m6id.2xlarge",
+    "region": "us-east-2",
+    "availability_zone": "us-east-2c",
+    "availability_zone_id": "use2-az3",
+    "image_id": "ami-03499a87bbb39a09a",
+    "instance_id": "i-096d75cd43d141aaf"
+  },
+  "environment": {
+    "before": "sha256:2654a7fce4d21eb80a66cccc519b29ec494041b7ca0ddef794b4c7bef92ee56c",
+    "after": "sha256:a7894dfe8eac0fc1b7fa5a33f41d855e0012aff834debcb28da419ee82618d9a"
+  },
+  "runner": "sha256:7fe49beb314eff4e41e49a5eb0bf11ab24e6f758fe6b729f54733841a4a7a73d",
+  "exit": {
+    "code": 0
+  },
+  "stdout": "sha256:cb319664cbca872503af028fc12a31b739d04108760da601ae7be0bb97d1ed4c",
+  "stdout_bytes": 9136,
+  "stdout_lines": 67,
+  "stderr": "sha256:40693b172b3774a073c61cc21313a2f9da86584c07805310f5fada2ae3d9383b"
+}

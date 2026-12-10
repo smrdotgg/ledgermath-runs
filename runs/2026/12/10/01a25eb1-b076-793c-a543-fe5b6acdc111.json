@@ -1,0 +1,51 @@
+{
+  "schema": "ledgermath.run/1",
+  "id": "01a25eb1-b076-793c-a543-fe5b6acdc111",
+  "boot": "c2513b4f-78c0-4074-ab91-00e73729de6c",
+  "started_at": "2026-12-10T06:43:53.078935313Z",
+  "ended_at": "2026-12-10T06:44:06.714765662Z",
+  "benchmark": "disk_write_io_uring",
+  "params": {
+    "disk": "instance_store",
+    "dir": "/mnt/lm/instance-store",
+    "workload": "mixed_70_30",
+    "access": "random",
+    "request_bytes": 4096,
+    "queue_depth": 16,
+    "threads": 4,
+    "sync": "dsync",
+    "file_bytes": 8589934592,
+    "precondition_mib": 2048
+  },
+  "samples": 10,
+  "source_commit": "7faadb0facfa78b241a69cdf8cf6920a27695397",
+  "source": "sha256:7c4e03ee051a9bfce563e8c39a742e9cd9e45f685c226a8e0f686f8b0639d03f",
+  "binary": {
+    "blob": "sha256:f37b03c138de67c0bec0b482025e3eeef5c3d57c7bf99e351dccda77116c229e",
+    "build": "static",
+    "compiler": "cc (GCC) 11.5.0 20240719 (Red Hat 11.5.0-5)",
+    "command": "mkdir -p build/static\ncc -O3 -march=native -std=c11 -Wall -Wextra -D_GNU_SOURCE -static -I../harness/c -o build/static/disk_write_io_uring disk_write_io_uring.c ../harness/c/lm.c ../harness/c/lm_event.c ../harness/c/lm_disk.c ../harness/c/lm_hist.c ../harness/c/lm_deferred.c -pthread",
+    "resolved_flags": "sha256:639ea92186fa6530d4d8c461cd5061c960c0f42a97107694851da38a98bb28a9"
+  },
+  "provider": {
+    "name": "aws",
+    "instance_type": "i8g.4xlarge",
+    "region": "us-east-2",
+    "availability_zone": "us-east-2c",
+    "availability_zone_id": "use2-az3",
+    "image_id": "ami-0c733c932f5acc836",
+    "instance_id": "i-0a93f003b04a4afc0"
+  },
+  "environment": {
+    "before": "sha256:f44a02f5cffa3cfdab8b35cb19890e7aad1544f8188ad449a85db0876703730c",
+    "after": "sha256:8d30e4e10ce28e953d2f35287d8d10985140cbcb287bd4958a655c54a5212c31"
+  },
+  "runner": "sha256:7fe49beb314eff4e41e49a5eb0bf11ab24e6f758fe6b729f54733841a4a7a73d",
+  "exit": {
+    "code": 0
+  },
+  "stdout": "sha256:d2f098f74ac4b86764a4ba3b4e221128dcea7c541d7a863451b0d594a025156f",
+  "stdout_bytes": 16488,
+  "stdout_lines": 30,
+  "stderr": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}
