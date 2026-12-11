@@ -1,0 +1,47 @@
+{
+  "schema": "ledgermath.run/1",
+  "id": "01a263d2-b484-7f73-a842-7aabe95ff59d",
+  "boot": "c725b21f-578b-4f9a-8a45-12006217d3d9",
+  "started_at": "2026-12-11T06:38:02.884921476Z",
+  "ended_at": "2026-12-11T06:38:26.510189020Z",
+  "benchmark": "disk_read_io_uring",
+  "params": {
+    "disk": "io2_32k",
+    "dir": "/mnt/lm/io2_32k",
+    "access": "random",
+    "request_bytes": 4096,
+    "queue_depth": 256,
+    "span_bytes": 1073741824
+  },
+  "samples": 10,
+  "source_commit": "7faadb0facfa78b241a69cdf8cf6920a27695397",
+  "source": "sha256:7c4e03ee051a9bfce563e8c39a742e9cd9e45f685c226a8e0f686f8b0639d03f",
+  "binary": {
+    "blob": "sha256:e2360e20ac5c3f70f430626b95be46b9c73c27ff61dfbab069bccac72fb16b79",
+    "build": "static",
+    "compiler": "cc (GCC) 11.5.0 20240719 (Red Hat 11.5.0-5)",
+    "command": "mkdir -p build/static\ncc -O3 -march=native -std=c11 -Wall -Wextra -D_GNU_SOURCE -static -I../harness/c -o build/static/disk_read_io_uring disk_read_io_uring.c ../harness/c/lm.c ../harness/c/lm_event.c ../harness/c/lm_disk.c ../harness/c/lm_hist.c ../harness/c/lm_deferred.c -pthread",
+    "resolved_flags": "sha256:639ea92186fa6530d4d8c461cd5061c960c0f42a97107694851da38a98bb28a9"
+  },
+  "provider": {
+    "name": "aws",
+    "instance_type": "c8gn.24xlarge",
+    "region": "us-east-2",
+    "availability_zone": "us-east-2c",
+    "availability_zone_id": "use2-az3",
+    "image_id": "ami-0c733c932f5acc836",
+    "instance_id": "i-0bd47a4edae043403"
+  },
+  "environment": {
+    "before": "sha256:196865026c930b1d88efc15f9662baacbc6aabe1c118bf4cf1af2d20172ff054",
+    "after": "sha256:faf31e6b8ce7f2411600cc4a414257cbbdfb0666f87a5e9a186e297ef277fbad"
+  },
+  "runner": "sha256:7fe49beb314eff4e41e49a5eb0bf11ab24e6f758fe6b729f54733841a4a7a73d",
+  "exit": {
+    "code": 0
+  },
+  "stdout": "sha256:beaf367ce61419d1c2b37bff2bea652a5fe2cb2a576469acf2e65fed258841ba",
+  "stdout_bytes": 7626,
+  "stdout_lines": 63,
+  "stderr": "sha256:0d8aee97dfa71a21b816b6975724262ac96ec36431fbe16e20392db2a467ee24"
+}

@@ -1,0 +1,62 @@
+{
+  "schema": "ledgermath.run/1",
+  "id": "01a263e7-4389-794d-a68d-98d4f6067af3",
+  "boot": "a2d6ea63-c71b-40b2-8296-94ba2ddf343a",
+  "started_at": "2026-12-11T07:00:30.217953538Z",
+  "ended_at": "2026-12-11T07:00:39.079789043Z",
+  "benchmark": "http_head",
+  "params": {
+    "key": "http_get/v1/4096",
+    "connection": "reused",
+    "budget_seconds": 120,
+    "gap_mean_ms": 100,
+    "timeout_ms": 10000,
+    "ca_file": "/etc/pki/tls/certs/ca-bundle.crt",
+    "resolv_conf": "/etc/resolv.conf",
+    "auth": "s3express"
+  },
+  "samples": 100,
+  "service": {
+    "name": "s3_express",
+    "inputs": {
+      "endpoint": "https://lm-production-runs-759872987356--use2-az2--x-s3.s3express-use2-az2.us-east-2.amazonaws.com",
+      "region": "us-east-2",
+      "zone_id": "use2-az2"
+    },
+    "secret_inputs": [
+      "aws_access_key_id",
+      "aws_secret_access_key",
+      "aws_session_token"
+    ]
+  },
+  "source_commit": "7faadb0facfa78b241a69cdf8cf6920a27695397",
+  "source": "sha256:7c4e03ee051a9bfce563e8c39a742e9cd9e45f685c226a8e0f686f8b0639d03f",
+  "binary": {
+    "blob": "sha256:8942c5d88ac6e0850cfb88452a09f05175ffc7d832e48a5fb9f2c79fbd567f09",
+    "build": "static",
+    "compiler": "cc (GCC) 11.5.0 20240719 (Red Hat 11.5.0-5)",
+    "command": "aws-lc: the source archive /var/tmp/ledgermath/aws-lc-8895a9d2434e875e009e652a1015f9c2c275261634c7132253ca5aa60d266888.tar.gz has the pinned sha256 8895a9d2434e875e009e652a1015f9c2c275261634c7132253ca5aa60d266888\naws-lc: cmake -S /var/tmp/ledgermath/aws-lc/src -B /var/tmp/ledgermath/aws-lc/build -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DDISABLE_GO=ON -DDISABLE_PERL=ON -DBUILD_TESTING=OFF -DBUILD_TOOL=OFF -DENABLE_CRYPTO_POLICIES=OFF -DCMAKE_C_COMPILER=cc -DCMAKE_CXX_COMPILER=g++ -DCMAKE_C_FLAGS='-ffile-prefix-map=/var/tmp/ledgermath/aws-lc/src=aws-lc-5.14.0 -ffile-prefix-map=/var/tmp/ledgermath/aws-lc/build=build' -DCMAKE_CXX_FLAGS='-ffile-prefix-map=/var/tmp/ledgermath/aws-lc/src=aws-lc-5.14.0 -ffile-prefix-map=/var/tmp/ledgermath/aws-lc/build=build'\naws-lc: cmake --build /var/tmp/ledgermath/aws-lc/build --target crypto ssl -j 8\naws-lc: configured in 1 s, built in 27 s; the log is /var/tmp/ledgermath/aws-lc/build.log\naws-lc:   version 5.14.0\naws-lc:   archive sha256 8895a9d2434e875e009e652a1015f9c2c275261634c7132253ca5aa60d266888\naws-lc:   cmake flags -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DDISABLE_GO=ON -DDISABLE_PERL=ON -DBUILD_TESTING=OFF -DBUILD_TOOL=OFF -DENABLE_CRYPTO_POLICIES=OFF\naws-lc:   c and c++ flags -ffile-prefix-map=/var/tmp/ledgermath/aws-lc/src=aws-lc-5.14.0 -ffile-prefix-map=/var/tmp/ledgermath/aws-lc/build=build\naws-lc:   targets crypto ssl\naws-lc:   cc cc (GCC) 11.5.0 20240719 (Red Hat 11.5.0-5)\naws-lc:   c++ g++ (GCC) 11.5.0 20240719 (Red Hat 11.5.0-5)\naws-lc:   cmake version 3.22.2\nmkdir -p build/static\ncc -O3 -march=native -std=c11 -Wall -Wextra -D_GNU_SOURCE -static -I../harness/c -I/var/tmp/ledgermath/aws-lc/src/include -DLM_AWS_LC_VERSION='\"5.14.0\"' -DLM_AWS_LC_SHA256='\"8895a9d2434e875e009e652a1015f9c2c275261634c7132253ca5aa60d266888\"' -o build/static/http_head http_head.c ../harness/c/lm.c ../harness/c/lm_lines.c ../harness/c/lm_dns.c ../harness/c/lm_http.c ../harness/c/lm_sigv4.c ../harness/c/lm_tls.c ../harness/c/lm_s3_common.c /var/tmp/ledgermath/aws-lc/build/ssl/libssl.a /var/tmp/ledgermath/aws-lc/build/crypto/libcrypto.a -lm -pthread\n/usr/bin/ld: /var/tmp/ledgermath/aws-lc/build/crypto/libcrypto.a(socket_helper.c.o): in function `bio_ip_and_port_to_socket_and_addr':\nsocket_helper.c:(.text.bio_ip_and_port_to_socket_and_addr+0x50): warning: Using 'getaddrinfo' in statically linked applications requires at runtime the shared libraries from the glibc version used for linking",
+    "resolved_flags": "sha256:390ec72d15b1354f671fcb7c256ebfa42b511b55904ae9572358e32f75ff0587"
+  },
+  "provider": {
+    "name": "aws",
+    "instance_type": "c8i.2xlarge",
+    "region": "us-east-2",
+    "availability_zone": "us-east-2c",
+    "availability_zone_id": "use2-az3",
+    "image_id": "ami-03499a87bbb39a09a",
+    "instance_id": "i-0d630ce40342e64c7"
+  },
+  "environment": {
+    "before": "sha256:1fb7ba0787eb1f8d277934c91c12dd4fd791b53fb5786de9c6574fbbec60c67b",
+    "after": "sha256:a7cb71d4e5c3767b17bd3163d2acfffee3be3ee443bc45e1df558e9b6565cae8"
+  },
+  "runner": "sha256:7fe49beb314eff4e41e49a5eb0bf11ab24e6f758fe6b729f54733841a4a7a73d",
+  "exit": {
+    "code": 0
+  },
+  "stdout": "sha256:de9c4e0dc027eb78661e31b71d25a3daf1270be68eec56bd16bfb31904282251",
+  "stdout_bytes": 218678,
+  "stdout_lines": 618,
+  "stderr": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}
