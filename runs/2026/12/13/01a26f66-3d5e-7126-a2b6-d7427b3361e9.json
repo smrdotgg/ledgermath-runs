@@ -1,0 +1,43 @@
+{
+  "schema": "ledgermath.run/1",
+  "id": "01a26f66-3d5e-7126-a2b6-d7427b3361e9",
+  "boot": "b3a94c7c-94e6-4246-9f73-3cc1d8211e3d",
+  "started_at": "2026-12-13T12:35:01.086031363Z",
+  "ended_at": "2026-12-13T12:35:13.125744646Z",
+  "benchmark": "hash",
+  "params": {
+    "algorithm": "siphash",
+    "size_bytes": 64
+  },
+  "samples": 10,
+  "source_commit": "7faadb0facfa78b241a69cdf8cf6920a27695397",
+  "source": "sha256:7c4e03ee051a9bfce563e8c39a742e9cd9e45f685c226a8e0f686f8b0639d03f",
+  "binary": {
+    "blob": "sha256:d4b1e29185b02b9c26c3a609f8c80698d8568ba5f404606dcdb9a73dc4de9512",
+    "build": "static",
+    "compiler": "cc (GCC) 11.5.0 20240719 (Red Hat 11.5.0-5)",
+    "command": "mkdir -p build/static/obj\ncc -O3 -std=c11 -D_GNU_SOURCE  -Ivendor/blake3 -c vendor/blake3/blake3.c -o build/static/obj/blake3.o\nmkdir -p build/static/obj\ncc -O3 -std=c11 -D_GNU_SOURCE  -Ivendor/blake3 -c vendor/blake3/blake3_dispatch.c -o build/static/obj/blake3_dispatch.o\nmkdir -p build/static/obj\ncc -O3 -std=c11 -D_GNU_SOURCE  -Ivendor/blake3 -c vendor/blake3/blake3_portable.c -o build/static/obj/blake3_portable.o\nmkdir -p build/static/obj\ncc -O3 -std=c11 -D_GNU_SOURCE -msse2 -Ivendor/blake3 -c vendor/blake3/blake3_sse2.c -o build/static/obj/blake3_sse2.o\nmkdir -p build/static/obj\ncc -O3 -std=c11 -D_GNU_SOURCE -msse4.1 -Ivendor/blake3 -c vendor/blake3/blake3_sse41.c -o build/static/obj/blake3_sse41.o\nmkdir -p build/static/obj\ncc -O3 -std=c11 -D_GNU_SOURCE -mavx2 -Ivendor/blake3 -c vendor/blake3/blake3_avx2.c -o build/static/obj/blake3_avx2.o\nmkdir -p build/static/obj\ncc -O3 -std=c11 -D_GNU_SOURCE -mavx512f -mavx512vl -Ivendor/blake3 -c vendor/blake3/blake3_avx512.c -o build/static/obj/blake3_avx512.o\nmkdir -p build/static\ncc -O3 -march=native -std=c11 -Wall -Wextra -Werror -D_GNU_SOURCE -static -I../harness/c -Ivendor/blake3 -Ivendor/xxhash -o build/static/hash \\\n\thash.c ../harness/c/lm.c ../harness/c/lm_fixed.c build/static/obj/blake3.o build/static/obj/blake3_dispatch.o build/static/obj/blake3_portable.o build/static/obj/blake3_sse2.o build/static/obj/blake3_sse41.o build/static/obj/blake3_avx2.o build/static/obj/blake3_avx512.o -pthread",
+    "resolved_flags": "sha256:390ec72d15b1354f671fcb7c256ebfa42b511b55904ae9572358e32f75ff0587"
+  },
+  "provider": {
+    "name": "aws",
+    "instance_type": "i7i.4xlarge",
+    "region": "us-east-2",
+    "availability_zone": "us-east-2c",
+    "availability_zone_id": "use2-az3",
+    "image_id": "ami-03499a87bbb39a09a",
+    "instance_id": "i-0afb9294ff76cd5c6"
+  },
+  "environment": {
+    "before": "sha256:3a3df10ded7e5eb36046a137e0010e9cb6781e09615bfb11ca0eeca66e881a7a",
+    "after": "sha256:bcf4ed3b9c690e63298d4f8edeb11540cad1c39c3c5a9ffbc526ce3b622a6357"
+  },
+  "runner": "sha256:7fe49beb314eff4e41e49a5eb0bf11ab24e6f758fe6b729f54733841a4a7a73d",
+  "exit": {
+    "code": 0
+  },
+  "stdout": "sha256:fe6e01d4d814108c7806c89c1f4ef5add44a4c8c081775758677bc32de155f3c",
+  "stdout_bytes": 5930,
+  "stdout_lines": 80,
+  "stderr": "sha256:47382580e95b1836537e999945e2bfb2b4d2fb49523abe425951139c62d7c59a"
+}
