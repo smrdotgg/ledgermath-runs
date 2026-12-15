@@ -1,0 +1,45 @@
+{
+  "schema": "ledgermath.run/1",
+  "id": "01a2742b-706a-79c3-9f52-d3b547297fa0",
+  "boot": "b91556e7-76f4-4414-bb9f-68807ed343a6",
+  "started_at": "2026-12-14T10:48:53.610681531Z",
+  "ended_at": "2026-12-14T10:48:53.828824158Z",
+  "benchmark": "disk_read_latency",
+  "params": {
+    "disk": "root_volume",
+    "dir": "/var/tmp/ledgermath/disk",
+    "request_bytes": 8192,
+    "span_bytes": 1073741824
+  },
+  "samples": 500,
+  "source_commit": "7faadb0facfa78b241a69cdf8cf6920a27695397",
+  "source": "sha256:7c4e03ee051a9bfce563e8c39a742e9cd9e45f685c226a8e0f686f8b0639d03f",
+  "binary": {
+    "blob": "sha256:add99f06a06bc0279317ce751604d9891387851844f38b93df689e549ef7f85f",
+    "build": "static",
+    "compiler": "cc (GCC) 11.5.0 20240719 (Red Hat 11.5.0-5)",
+    "command": "mkdir -p build/static\ncc -O3 -march=native -std=c11 -Wall -Wextra -D_GNU_SOURCE -static -I../harness/c -o build/static/disk_read_latency disk_read_latency.c ../harness/c/lm.c ../harness/c/lm_event.c ../harness/c/lm_disk.c ../harness/c/lm_hist.c",
+    "resolved_flags": "sha256:5bca088f7256d311399c93b9f569b2340b770548beea3797ec4754adbcd12785"
+  },
+  "provider": {
+    "name": "aws",
+    "instance_type": "c6i.8xlarge",
+    "region": "us-east-2",
+    "availability_zone": "us-east-2c",
+    "availability_zone_id": "use2-az3",
+    "image_id": "ami-03499a87bbb39a09a",
+    "instance_id": "i-0ef1513fec4f4171f"
+  },
+  "environment": {
+    "before": "sha256:77c0e60eb48c836b942f916eeee34821d2a04aeeafc8c9f9b76bd65371586951",
+    "after": "sha256:3de20a3cf2bcdd5188b5aa9be95fa3ac564ec765517352ff7c89234d65734f57"
+  },
+  "runner": "sha256:7fe49beb314eff4e41e49a5eb0bf11ab24e6f758fe6b729f54733841a4a7a73d",
+  "exit": {
+    "code": 0
+  },
+  "stdout": "sha256:afdb9630e6ad7c81b9cc764d16addd98fcb1cd6961a9f854a3bbcde1ae81c73e",
+  "stdout_bytes": 76577,
+  "stdout_lines": 1009,
+  "stderr": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

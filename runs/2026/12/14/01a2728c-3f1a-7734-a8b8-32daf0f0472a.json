@@ -1,0 +1,47 @@
+{
+  "schema": "ledgermath.run/1",
+  "id": "01a2728c-3f1a-7734-a8b8-32daf0f0472a",
+  "boot": "28ea8841-d3d5-4839-83ab-6e434c3b4f3e",
+  "started_at": "2026-12-14T03:15:23.546609244Z",
+  "ended_at": "2026-12-14T03:15:39.353076774Z",
+  "benchmark": "disk_read_io_uring",
+  "params": {
+    "disk": "io2_16k",
+    "dir": "/mnt/lm/io2_16k",
+    "access": "random",
+    "request_bytes": 4096,
+    "queue_depth": 1,
+    "span_bytes": 1073741824
+  },
+  "samples": 10,
+  "source_commit": "7faadb0facfa78b241a69cdf8cf6920a27695397",
+  "source": "sha256:7c4e03ee051a9bfce563e8c39a742e9cd9e45f685c226a8e0f686f8b0639d03f",
+  "binary": {
+    "blob": "sha256:58707d092c47edab06e1888256ef551b735ac9dc96d7c935247f06b5334a1be2",
+    "build": "static",
+    "compiler": "cc (GCC) 11.5.0 20240719 (Red Hat 11.5.0-5)",
+    "command": "mkdir -p build/static\ncc -O3 -march=native -std=c11 -Wall -Wextra -D_GNU_SOURCE -static -I../harness/c -o build/static/disk_read_io_uring disk_read_io_uring.c ../harness/c/lm.c ../harness/c/lm_event.c ../harness/c/lm_disk.c ../harness/c/lm_hist.c ../harness/c/lm_deferred.c -pthread",
+    "resolved_flags": "sha256:5bca088f7256d311399c93b9f569b2340b770548beea3797ec4754adbcd12785"
+  },
+  "provider": {
+    "name": "aws",
+    "instance_type": "m6id.2xlarge",
+    "region": "us-east-2",
+    "availability_zone": "us-east-2c",
+    "availability_zone_id": "use2-az3",
+    "image_id": "ami-03499a87bbb39a09a",
+    "instance_id": "i-0fb51ff08de107942"
+  },
+  "environment": {
+    "before": "sha256:a284515d5aedac0c55dbfe2f3b2ad86460f3b7d82668f408012a3be521260bb6",
+    "after": "sha256:00ed800cf067e0933464c2e43916a087542e0264591caf76a2e140cc4b57f31d"
+  },
+  "runner": "sha256:7fe49beb314eff4e41e49a5eb0bf11ab24e6f758fe6b729f54733841a4a7a73d",
+  "exit": {
+    "code": 0
+  },
+  "stdout": "sha256:06f5b92cea715e15496005aecf14d10e43d5055ba648025f09ec3e0270103549",
+  "stdout_bytes": 9194,
+  "stdout_lines": 55,
+  "stderr": "sha256:c04bad15e009f7542fc409bcad885ffdffc043bbcd3623c24a0498ab7c13f1a3"
+}
