@@ -1,0 +1,43 @@
+{
+  "schema": "ledgermath.run/1",
+  "id": "01a27cc1-e34d-7854-85e7-a92acca9f81e",
+  "boot": "7fffe948-db36-47fc-92ca-c1fcffe158fc",
+  "started_at": "2026-12-16T02:50:11.149637491Z",
+  "ended_at": "2026-12-16T02:50:11.830126288Z",
+  "benchmark": "context_switch",
+  "params": {
+    "mechanism": "futex",
+    "placement": "distinct_cores"
+  },
+  "samples": 5,
+  "source_commit": "beb9ba23c4758c8516de47ed2ab02e8675557ff7",
+  "source": "sha256:4e301ebbb2f6687a66e05f74253d5e9f6fa4edd4c818a617f5e11fd06d4b24b7",
+  "binary": {
+    "blob": "sha256:941fe1f9dcc19e7d5e6c1519cea1c0344e3b0ad38cc0c00d89d494452bd2e697",
+    "build": "static",
+    "compiler": "cc (GCC) 11.5.0 20240719 (Red Hat 11.5.0-5)",
+    "command": "mkdir -p build/static\ncc -O3 -march=native -std=c11 -Wall -Wextra -D_GNU_SOURCE -static -I../harness/c -o build/static/context_switch context_switch.c ../harness/c/lm.c ../harness/c/lm_event.c ../harness/c/lm_fixed.c -pthread",
+    "resolved_flags": "sha256:6dd1c401b7e62f4b2f6e6b72dcfd685eee3fec3920ddeb68394c70b36304c2e7"
+  },
+  "provider": {
+    "name": "aws",
+    "instance_type": "c8a.24xlarge",
+    "region": "us-east-2",
+    "availability_zone": "us-east-2c",
+    "availability_zone_id": "use2-az3",
+    "image_id": "ami-03499a87bbb39a09a",
+    "instance_id": "i-0b4ee3c20535ddac5"
+  },
+  "environment": {
+    "before": "sha256:d51fd97c5861fa406c251d74fe33b9d7f03e6fa227f07e6226853bc07ee538a8",
+    "after": "sha256:01131120834669583013b3a303f2e03b1d7f0a94d5283cdbfd4229ee45cf532d"
+  },
+  "runner": "sha256:7fe49beb314eff4e41e49a5eb0bf11ab24e6f758fe6b729f54733841a4a7a73d",
+  "exit": {
+    "code": 0
+  },
+  "stdout": "sha256:39787ed1077adbdaf362f7dd4a88148ec3cbbd8aea75ea43238a757d8d201128",
+  "stdout_bytes": 1800,
+  "stdout_lines": 17,
+  "stderr": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}
