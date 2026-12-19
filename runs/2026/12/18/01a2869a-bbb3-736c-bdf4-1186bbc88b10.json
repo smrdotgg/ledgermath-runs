@@ -1,0 +1,50 @@
+{
+  "schema": "ledgermath.run/1",
+  "id": "01a2869a-bbb3-736c-bdf4-1186bbc88b10",
+  "boot": "10e6193b-2ada-4bc6-81d6-bf9891548322",
+  "started_at": "2026-12-18T00:43:37.267531233Z",
+  "ended_at": "2026-12-18T00:43:50.108306612Z",
+  "benchmark": "disk_write_io_uring",
+  "params": {
+    "disk": "instance_store",
+    "dir": "/mnt/lm/instance-store",
+    "access": "random",
+    "request_bytes": 4096,
+    "queue_depth": 32,
+    "threads": 4,
+    "sync": "dsync",
+    "file_bytes": 8589934592,
+    "precondition_mib": 1024
+  },
+  "samples": 10,
+  "source_commit": "beb9ba23c4758c8516de47ed2ab02e8675557ff7",
+  "source": "sha256:4e301ebbb2f6687a66e05f74253d5e9f6fa4edd4c818a617f5e11fd06d4b24b7",
+  "binary": {
+    "blob": "sha256:f37b03c138de67c0bec0b482025e3eeef5c3d57c7bf99e351dccda77116c229e",
+    "build": "static",
+    "compiler": "cc (GCC) 11.5.0 20240719 (Red Hat 11.5.0-5)",
+    "command": "mkdir -p build/static\ncc -O3 -march=native -std=c11 -Wall -Wextra -D_GNU_SOURCE -static -I../harness/c -o build/static/disk_write_io_uring disk_write_io_uring.c ../harness/c/lm.c ../harness/c/lm_event.c ../harness/c/lm_disk.c ../harness/c/lm_hist.c ../harness/c/lm_deferred.c -pthread",
+    "resolved_flags": "sha256:639ea92186fa6530d4d8c461cd5061c960c0f42a97107694851da38a98bb28a9"
+  },
+  "provider": {
+    "name": "aws",
+    "instance_type": "i8g.4xlarge",
+    "region": "us-east-2",
+    "availability_zone": "us-east-2c",
+    "availability_zone_id": "use2-az3",
+    "image_id": "ami-0c733c932f5acc836",
+    "instance_id": "i-025a8b7145cdf9c94"
+  },
+  "environment": {
+    "before": "sha256:f246723958d619302662ec47bdd0a887eb707234101d91e3c28a89fc4dd24823",
+    "after": "sha256:66b17b75c193426e6b703ed18462fea75c61736773d9ee264fead7102e99755b"
+  },
+  "runner": "sha256:7fe49beb314eff4e41e49a5eb0bf11ab24e6f758fe6b729f54733841a4a7a73d",
+  "exit": {
+    "code": 0
+  },
+  "stdout": "sha256:f0abd1d1332a9c5742b1bb43b694bc71899414fd9943846b83c041ff657b95b2",
+  "stdout_bytes": 9376,
+  "stdout_lines": 29,
+  "stderr": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}
