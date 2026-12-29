@@ -1,0 +1,50 @@
+{
+  "schema": "ledgermath.run/1",
+  "id": "01a2bcb1-2f90-7b59-a33a-de5d4a4722bd",
+  "boot": "b6e36457-03c6-4d85-9d9e-d09b0be4dc90",
+  "started_at": "2026-12-28T12:47:38.384049317Z",
+  "ended_at": "2026-12-28T12:47:44.812062405Z",
+  "benchmark": "disk_write_io_uring",
+  "params": {
+    "disk": "io2_32k",
+    "dir": "/mnt/lm/io2_32k",
+    "workload": "mixed_70_30",
+    "access": "random",
+    "request_bytes": 4096,
+    "queue_depth": 16,
+    "threads": 4,
+    "sync": "dsync",
+    "file_bytes": 1073741824
+  },
+  "samples": 5,
+  "source_commit": "beb9ba23c4758c8516de47ed2ab02e8675557ff7",
+  "source": "sha256:4e301ebbb2f6687a66e05f74253d5e9f6fa4edd4c818a617f5e11fd06d4b24b7",
+  "binary": {
+    "blob": "sha256:f37b03c138de67c0bec0b482025e3eeef5c3d57c7bf99e351dccda77116c229e",
+    "build": "static",
+    "compiler": "cc (GCC) 11.5.0 20240719 (Red Hat 11.5.0-5)",
+    "command": "mkdir -p build/static\ncc -O3 -march=native -std=c11 -Wall -Wextra -D_GNU_SOURCE -static -I../harness/c -o build/static/disk_write_io_uring disk_write_io_uring.c ../harness/c/lm.c ../harness/c/lm_event.c ../harness/c/lm_disk.c ../harness/c/lm_hist.c ../harness/c/lm_deferred.c -pthread",
+    "resolved_flags": "sha256:639ea92186fa6530d4d8c461cd5061c960c0f42a97107694851da38a98bb28a9"
+  },
+  "provider": {
+    "name": "aws",
+    "instance_type": "c8gn.24xlarge",
+    "region": "us-east-2",
+    "availability_zone": "us-east-2c",
+    "availability_zone_id": "use2-az3",
+    "image_id": "ami-0c733c932f5acc836",
+    "instance_id": "i-0ab79bd8b22d5ff95"
+  },
+  "environment": {
+    "before": "sha256:27f7deeb71610dd0852005925b63449207155b15576e072f99c25087603ac36f",
+    "after": "sha256:a665aa7eb5456a551a077d24a5f62b425c0ad60758abad1d069e686820a37d9d"
+  },
+  "runner": "sha256:7fe49beb314eff4e41e49a5eb0bf11ab24e6f758fe6b729f54733841a4a7a73d",
+  "exit": {
+    "code": 0
+  },
+  "stdout": "sha256:2a7f092df0b52805fca778b74d64b82558ed13eda35fc50e5c4b2313e4702ad7",
+  "stdout_bytes": 6954,
+  "stdout_lines": 20,
+  "stderr": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}
